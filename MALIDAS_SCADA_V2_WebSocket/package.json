@@ -1,0 +1,14 @@
+{
+  "name": "malidas-scada-server",
+  "version": "1.0.0",
+  "description": "MALIDAS SCADA: server backend mandiri (Modbus TCP <-> WebSocket), tanpa Node-RED",
+  "main": "malidas-server.js",
+  "scripts": { "start": "node malidas-server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "modbus-serial": "^8.0.17",
+    "ws": "^8.18.0"
+  }
+}

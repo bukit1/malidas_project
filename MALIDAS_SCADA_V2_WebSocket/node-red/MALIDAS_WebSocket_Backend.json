@@ -1,0 +1,147 @@
+[
+  {
+    "id": "malidasws2tab",
+    "type": "tab",
+    "label": "MALIDAS V2 WebSocket Gateway",
+    "disabled": false,
+    "info": "Read-only gateway. No PLC commands."
+  },
+  {
+    "id": "malidasws2listener",
+    "type": "websocket-listener",
+    "path": "/malidas/ws",
+    "wholemsg": "false"
+  },
+  {
+    "id": "malidasws2in",
+    "type": "websocket in",
+    "z": "malidasws2tab",
+    "name": "SCADA requests",
+    "x": 140,
+    "y": 80,
+    "wires": [
+      [
+        "malidasws2route"
+      ]
+    ],
+    "server": "malidasws2listener",
+    "client": ""
+  },
+  {
+    "id": "malidasws2out",
+    "type": "websocket out",
+    "z": "malidasws2tab",
+    "name": "SCADA responses",
+    "x": 850,
+    "y": 120,
+    "wires": [],
+    "server": "malidasws2listener",
+    "client": ""
+  },
+  {
+    "id": "malidasws2route",
+    "type": "function",
+    "z": "malidasws2tab",
+    "name": "Route / heartbeat",
+    "x": 370,
+    "y": 80,
+    "wires": [
+      [
+        "malidasws2out"
+      ],
+      [
+        "malidasws2missing"
+      ]
+    ],
+    "func": "let r;try{r=typeof msg.payload==='string'?JSON.parse(msg.payload):msg.payload}catch{return null}if(!r||typeof r!=='object')return null;let reply={requestId:r.requestId};if(r.type==='heartbeat')reply.type='heartbeat';else if(r.type==='subscribe'){let t=flow.get('latest');if(t&&Date.now()-Date.parse(t.timestamp)<3000)reply=t;else reply={type:'diagnostics',data:{acquisition:'UNKNOWN',modbus:'UNKNOWN',influxdb:'UNKNOWN'}};}else if(['history_request','events_request'].includes(r.type)){return [null,{...msg,payload:r}];}else reply={...reply,type:'error',success:false,message:'Read-only gateway: operation not enabled'};msg.payload=JSON.stringify(reply);return [msg,null];",
+    "outputs": 2,
+    "noerr": 0
+  },
+  {
+    "id": "malidasws2missing",
+    "type": "function",
+    "z": "malidasws2tab",
+    "name": "Historian adapter placeholder",
+    "x": 610,
+    "y": 180,
+    "wires": [
+      [
+        "malidasws2out"
+      ]
+    ],
+    "func": "msg.payload=JSON.stringify({type:'error',requestId:msg.payload.requestId,success:false,message:'Historian adapter not wired'});return msg;",
+    "outputs": 1,
+    "noerr": 0
+  },
+  {
+    "id": "malidasws2link",
+    "type": "link in",
+    "z": "malidasws2tab",
+    "name": "LIVE INPUT: normalized telemetry",
+    "x": 180,
+    "y": 260,
+    "wires": [
+      [
+        "malidasws2normalize"
+      ]
+    ],
+    "links": []
+  },
+  {
+    "id": "malidasws2normalize",
+    "type": "function",
+    "z": "malidasws2tab",
+    "name": "Validate & publish telemetry",
+    "x": 460,
+    "y": 260,
+    "wires": [
+      [
+        "malidasws2out"
+      ]
+    ],
+    "func": "let p=msg.payload;if(!p||typeof p!=='object'||!p.data||!['GOOD','BAD','PAUSED','STALE'].includes(p.quality)||!Number.isFinite(Date.parse(p.timestamp)))return null;let t={type:'telemetry',timestamp:p.timestamp,quality:p.quality,data:p.data};flow.set('latest',t);return {payload:JSON.stringify(t)};",
+    "outputs": 1,
+    "noerr": 0
+  },
+  {
+    "id": "malidasws2test",
+    "type": "inject",
+    "z": "malidasws2tab",
+    "name": "TEST once: BAD quality (no process data)",
+    "x": 200,
+    "y": 340,
+    "wires": [
+      [
+        "malidasws2testfn"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date"
+  },
+  {
+    "id": "malidasws2testfn",
+    "type": "function",
+    "z": "malidasws2tab",
+    "name": "Test packet (not live)",
+    "x": 470,
+    "y": 340,
+    "wires": [
+      [
+        "malidasws2normalize"
+      ]
+    ],
+    "func": "msg.payload={timestamp:new Date().toISOString(),quality:'BAD',data:{}};return msg;",
+    "outputs": 1,
+    "noerr": 0
+  }
+]
