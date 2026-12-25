@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MALIDAS · Uji WebSocket</title>
+<style>
+:root{--bg:#07131d;--panel:#0e2131;--line:#1f3b53;--text:#e8f1f7;--mute:#8fa9bd;--ok:#3fbf7f;--bad:#d9546a;--warn:#e0a33a;--accent:#1fb5a0;color-scheme:dark;font-family:"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);padding:20px;max-width:980px;margin-inline:auto;font-size:14px}
+h1{font-size:20px;margin:0 0 4px} p.sub{margin:0 0 16px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input{background:#0a1a28;border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--text);flex:1;min-width:260px;font:inherit}
+button{border:1px solid var(--line);background:#14304a;color:var(--text);border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#03231f}
+button.danger{background:#5a2130;border-color:#8a3445}
+button:disabled{opacity:.4;cursor:not-allowed}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:700;border:1px solid var(--line)}
+.pill.ok{color:var(--ok);border-color:#2b7a52}.pill.bad{color:var(--bad);border-color:#8a3445}.pill.warn{color:var(--warn);border-color:#7a5a20}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv{background:#0a1a28;border:1px solid var(--line);border-radius:8px;padding:10px}
+.kv span{display:block;color:var(--mute);font-size:12px}.kv b{font-size:20px;font-variant-numeric:tabular-nums}
+.valves{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v{padding:4px 10px;border-radius:6px;background:#0a1a28;border:1px solid var(--line);color:var(--mute);font-weight:600}
+.v.on{background:#0f5a4b;border-color:var(--accent);color:#8ff5df}
+#log{height:300px;overflow:auto;background:#050e15;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.5 Consolas,monospace;white-space:pre-wrap}
+.l-in{color:#9fd4ff}.l-out{color:#f0d98a}.l-err{color:#ff9aab}.l-sys{color:var(--mute)}
+</style>
+</head>
+<body>
+<h1>MALIDAS · Uji WebSocket</h1>
+<p class="sub">Halaman ini hanya untuk menguji backend Node-RED. Tidak perlu server: cukup klik dua kali file ini.</p>
+
+<div class="card">
+  <h2>Koneksi</h2>
+  <div class="row">
+    <input id="url" value="ws://127.0.0.1:1881/malidas/ws" aria-label="URL WebSocket">
+    <button class="primary" id="btnConn">Hubungkan</button>
+    <button id="btnDisc" disabled>Putus</button>
+    <span class="pill warn" id="state">belum terhubung</span>
+  </div>
+  <p class="sub" style="margin:8px 0 0">Jika gagal, coba port lain: <code>ws://127.0.0.1:1880/malidas/ws</code>. Gunakan port yang sama dengan halaman Node-RED Anda.</p>
+</div>
+
+<div class="card">
+  <h2>Telemetry terakhir <span class="pill" id="quality">–</span> <span style="color:var(--mute)" id="age"></span></h2>
+  <div class="grid">
+    <div class="kv"><span>Suhu (°C)</span><b id="temp">–</b></div>
+    <div class="kv"><span>Setpoint (°C)</span><b id="sp">–</b></div>
+    <div class="kv"><span>Tekanan (bar a)</span><b id="pres">–</b></div>
+    <div class="kv"><span>Suhu jacket (°C)</span><b id="jkt">–</b></div>
+    <div class="kv"><span>PID (%)</span><b id="pid">–</b></div>
+    <div class="kv"><span>State</span><b id="st">–</b></div>
+    <div class="kv"><span>Waktu siklus (s)</span><b id="ce">–</b></div>
+    <div class="kv"><span>Waktu fase (s)</span><b id="pe">–</b></div>
+    <div class="kv"><span>Heater / Alarm</span><b id="ha">–</b></div>
+  </div>
+  <div class="valves" id="valves"></div>
+</div>
+
+<div class="card">
+  <h2>Perintah</h2>
+  <div class="row">
+    <button class="primary" data-act="START" disabled>START</button>
+    <button class="danger" data-act="STOP" disabled>STOP</button>
+    <button data-act="RESET" disabled>RESET</button>
+    <button data-act="ACK" disabled>ACK</button>
+    <button id="btnHist" disabled>Minta history 24 jam</button>
+    <button id="btnBad" disabled>Kirim pesan tidak valid</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Log pesan <button id="btnClear" style="float:right;padding:4px 10px">Bersihkan</button></h2>
+  <div id="log" aria-live="off"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let ws = null, seq = 0, lastTel = 0, showTel = true;
+const log = (cls, text) => {
+  const d = document.createElement('div'); d.className = cls;
+  d.textContent = new Date().toLocaleTimeString('id-ID', {hour12:false}) + '  ' + text;
+  const box = $('log'); box.append(d);
+  while (box.children.length > 400) box.firstChild.remove();
+  box.scrollTop = box.scrollHeight;
+};
+const setState = (txt, cls) => { $('state').textContent = txt; $('state').className = 'pill ' + cls; };
+const setButtons = on => {
+  document.querySelectorAll('[data-act],#btnHist,#btnBad').forEach(b => b.disabled = !on);
+  $('btnConn').disabled = on; $('btnDisc').disabled = !on;
+};
+const fmt = (v, d) => (v == null ? '–' : Number(v).toFixed(d));
+
+function showTelemetry(m) {
+  const d = m.data, q = $('quality');
+  q.textContent = m.quality; q.className = 'pill ' + (m.quality === 'GOOD' ? 'ok' : m.quality === 'BAD' ? 'bad' : 'warn');
+  lastTel = Date.now();
+  if (!d) return;
+  $('temp').textContent = fmt(d.temperature, 1);  $('sp').textContent = fmt(d.setpoint, 1);
+  $('pres').textContent = fmt(d.pressure, 2);     $('jkt').textContent = fmt(d.jacket_temperature, 1);
+  $('pid').textContent = fmt(d.pid_output, 1);    $('st').textContent = d.state_name + ' (' + d.cycle_state + ')';
+  $('ce').textContent = d.cycle_elapsed;          $('pe').textContent = d.phase_elapsed;
+  $('ha').textContent = (d.heater ? 'ON' : 'off') + ' / ' + (d.alarm ? 'ALARM' : 'ok');
+  const box = $('valves'); box.replaceChildren();
+  Object.entries(d.valves || {}).forEach(([k, on]) => {
+    const s = document.createElement('span'); s.className = 'v' + (on ? ' on' : ''); s.textContent = k; box.append(s);
+  });
+}
+
+function connect() {
+  const url = $('url').value.trim();
+  setState('menghubungkan…', 'warn'); log('l-sys', 'Menghubungkan ke ' + url);
+  try { ws = new WebSocket(url); } catch (e) { setState('URL tidak valid', 'bad'); log('l-err', e.message); return; }
+  ws.onopen = () => { setState('terhubung', 'ok'); setButtons(true); log('l-sys', 'Terhubung. Menunggu telemetry…'); };
+  ws.onclose = e => { setState('terputus', 'bad'); setButtons(false); log('l-err', 'Koneksi ditutup (kode ' + e.code + '). Jika tidak pernah terhubung, periksa port dan path.'); ws = null; };
+  ws.onerror = () => log('l-err', 'Error koneksi ke ' + url);
+  ws.onmessage = e => {
+    let m; try { m = JSON.parse(e.data); } catch { log('l-err', 'Bukan JSON: ' + String(e.data).slice(0, 200)); return; }
+    if (m.type === 'telemetry') {
+      showTelemetry(m);
+      if (++seq % 5 !== 1) return;                       // telemetry dicatat tiap 5 pesan agar log tidak banjir
+      log('l-in', 'telemetry [' + m.quality + '] ' + (m.data ? m.data.state_name + '  T=' + m.data.temperature + '  P=' + m.data.pressure : 'tanpa data') + '  (log tiap 5 pesan)');
+    } else if (m.type === 'history_response') {
+      log('l-in', 'history_response success=' + m.success + (m.message ? ' · ' + m.message : '') + ' · ' + (m.records ? m.records.length : 0) + ' record');
+    } else {
+      log(m.success === false ? 'l-err' : 'l-in', JSON.stringify(m));
+    }
+  };
+}
+function send(obj, raw) {
+  if (!ws || ws.readyState !== 1) { log('l-err', 'Belum terhubung'); return; }
+  const text = raw ?? JSON.stringify(obj); ws.send(text); log('l-out', '→ ' + text);
+}
+let n = 0;
+const rid = p => p + '-' + String(++n).padStart(4, '0') + '-' + Date.now().toString(36).slice(-4);   // unik agar tidak ditolak sebagai duplikat
+
+$('btnConn').onclick = connect;
+$('btnDisc').onclick = () => ws && ws.close();
+$('btnClear').onclick = () => $('log').replaceChildren();
+document.querySelectorAll('[data-act]').forEach(b => b.onclick = () => send({type:'command', requestId:rid('CMD'), action:b.dataset.act, target:'simulator'}));
+$('btnHist').onclick = () => send({type:'history_request', requestId:rid('HIST'), hours:24, limit:5000});
+$('btnBad').onclick = () => send(null, 'ini bukan json');
+setInterval(() => { $('age').textContent = lastTel ? '· ' + ((Date.now() - lastTel) / 1000).toFixed(0) + ' detik lalu' : ''; }, 1000);
+</script>
+</body>
+</html>
