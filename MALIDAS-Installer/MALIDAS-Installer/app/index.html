@@ -1,0 +1,1765 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
+<title>MALIDAS SCADA</title>
+<!-- Favicon: ditanam sebagai data URI agar tidak butuh file terpisah (server hanya menyajikan file tertentu) -->
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAK7klEQVR42nWXeYxe1XnGf+ece7999s0zY8/mZWwMGfACIUGxHbEERTFbHKNE0AopKC1SS1oFiUrV2H90gQpFpVJQEhGiGFyaaVzkOAQaloKDF8YOeAseL8PMeGY8+zfr9333u/eet3/cz2NHVY90pHv/Oee87/u8z/s8iu5uzd69tmPz3RVG1fydwE4R2wkobliCAgRRYIBiEFLwfKy1ADjGJZVKgET/CgHAolFYNIgo3WeVPqhs8I/9J3vm6O7WCqBty65OR5l9WputNgyQ0iGCQgFKgY3OQykIw5Dqqgo6WhspSydRSjE+NcvZ8wMYoxGR6PlyPQaFBWXQxkGs7XXEf6zvRE+fau16oNJxYv9jnHhXEBR8hXIAJYBW0QFBaIm5hiC0GMdhaSnPay/9Pdvv2rR8QcHz2PHQ0wyPTBCPx7AilJLwp4kkDIyTcm3gnQqDxHbtuM6z2oldu9yV0uVGa/zAki8GpFJxsnOLOMYwN5+juqqcLbdtwA8ttnRyIh7n0a9/hcVFD0QhAYiV6FvpKHWI0ig3DPK+cmJd2hSedayYXWKDKD+lwiutKXhFYo7h+e6/5M6tN/NPP9zHgTcPs7Kpjicf/waZdBIAb36B3vMDHBsY53DR4D60k3wmDV4Rlc2iR66iJiZQvod2DGItCjESBlYUu1T75t1yvU6C1opCwaO2upyX//VZNnWtX87fsRNn2bC+nYpMmonRCX5x9Cw9kznOVjZTWLWSWFmalFhkcQnje2gBvDxm9CrmWC/6zDlUUEQjIDYKtn3zbnsN8UopwjAgk05w4Of/wLrVLQRBiDGa0FocY8BafnzwQ344vETfui7c9pWUT89gTp6EM+cw4+PEvQJ+3sNHiNfWEDY3ola3o7NZ1IdH0LMzKAVaQnEUomS54wTQBIElmYhjraB1hGrHGMZHJ3j6wGF+WbcGc+92aqazxPfvR45+TIMKqC1LoGOajjUref+jU6xf10LvHy4Q77+M/egY0t6KbmtBPsujCnlEKWWqmjbuubHlHcdhZmYWr+hz746ty5FfGRpl1398wG9v2UZ6w2rKjx4l+crPiH16moXRMR6853Yy6QQV5SkEobGhhvaV9Rw5cY5MWRJBYGoaZrIo46D8IkoJ+lr0SoExGq0VjusyMDiKFcFxDNmpGb7T8yFHtt5H2Yp6yn59kMTP96GujEDgk4obTv/xEjetbeEPpy5w28Y1DA2Psaq5gUwqgbUWZUO0UWi/iMotlnoNnGuRh6EwN7+A1hpjFM9+/zGM1hCGPPOrDzh80zbSVZVk3jlE7L8OYfwiEKBESMRdhkcmSSZi5AsFjFZMTs3iOoZ0KhHxh9FYK1Em1DXIK1THlkclCAJqKjM8/b1vUVNdQXNTHV/YuBYNHPrgBN/s91G330nm1AnSr7yCP52lmM+RTsYiurURZsrLU8zNLdFQV8nI2Az1tZVc+nyERCJOseiTTMZxjImYsoQ5R2tNLlfgofu/zOO771/GQihC4Hm8eGaQ4qadlM/Mkn7rN+THpmhrruaB+74WxaBVFI1YwtBiHINfDEilEkxOZ9l6ayftLStYzBV4/cB7LOYKuK6z/AgHQES4Y/NNhGGIH4YorYk7Dh9/1k9voo5EhUv6vaN4Zy/Q0dLA97+7k/GJGZoa64m5DqCi4aMUViLQDo1MsLCwxG0b19LXP8S69pX84KlvseeFX9yQAYUjEpJMxFi/thVQ0TApzYDffz7KfP06ygsB7qlPyHse33l4G5f6h3nyzx6ktqaS/2/t/8+3sfXVnP7sMr/74CTNK+r4q+8+xLYvdvH2+x9TUZ4hCC1aWYvjaBzXwRiNa5xoeAIXZvPYqjpik1cpXBpgw9oWbBiyqauT2ppKin5AaKPUL29ryeULDAyNEnMdhq6M0//5CGfO93PwrSN8bccWsBaRMGLeUhPyxF8/x4s/6WFqerZ0PcwHAsk4ZmYCPzvPqpV1FLwinWtaERFcx2C0xhi93MJGa06e6uPq+AxDVyYYGJ6gLJOi6Plk0knKK9I8tvs+cosFHK0iujZGMzmV5Qd7X+K5F18lVnpWAkERoIsFJAhIJxMoIF3SADcuay1KKY6fPEvPG++wbk0bdbWVtK1qYG5hiQfuv4t7t2/hz5/6Z27ffBOJhBvxjEVFvewaGmqrOH9xiMBaHK1pTTjo3BwqkQStKRQ8FFAoFP9PzZVSiAjr17Zxx+aNnPz0PGVlaa6OTVGRSfPmO8doaqzlR//yN5w5d5lCwSedcdDXpJMILCzmWNPRjAhY4IttDSSHBwka6nEzKUbGp3FjLgNDo5FQCUKstVhrERGsFSrKMzz8jR1UVJTR3FhLTXUFnlfEWmFoeBzX0bz86iGS6YghtQK0VizmPXY9sJ3n9zyFVZqcwJduXc8tI/3kKstJt7Zw9vwgsViMT073UfQDXNdBa728jYnQk0zE6WhtworQuWYVVdUVbFjbwu6d2zn49hF8G2kOAFPTtHFPEFoqytPs/+leUskEXigE1lKWSpCZzfLG4BSZxhX4x04wkV1k+5du4dSZiwRBwNj4NDPZeSans0xOZZmYnGFyehbPK3Kxf5jVbU00NdRw1x03k8sXefn13xFz3JJCspiqpo17HGOYyc6ztmMlt2zowAsjoTVbDLm1s4Xxw8c5nCin3sszfPqPXBoa487NG7gyMgbA6XOXuDwwwsDQ1dIeZWExh7VCPO5SW11OOpOh+4VX8QKLWbUKWVwCketMGHNd/u0nPXz93i8TTyexQNo1zISw9/H7WXjpAG+kymhqXsGZs5d59/AnfPvhHfR+eoEXf/orMsk4VmwJUQqlFEu5At9+5G7u+comDr17gpG5PPWPPoLfdxE9NIgxYGoaN+5BIB6LMXJ1kqWlHHfftYnzFwd58+2PaKitIlVXxVe7OnGuDnP80wvgh8zMLjBydZK33uslKLWgiCBoLCqS8dpwcWCMsdkcx+cD7BNPYOcXMId/j9agJUSt2bRrWZIJEIqlo6WRK8PjjE/PsuUL63j+ub8l3dZO3IEzvWd4bf9vOP5JH5MzC2QSMeJaoaxFKa4rYNdBlWWwTU3M3dyFu2MbsY97cV7bj/EKaFtEIaI6Nn1TNIrSpEYpRaFQJB53SSXiDA1P8L0nHuTp7r+gbyzAzbhogf7+IY6fu8j5gVHGp7MU8h6hKGzMRcorsXUrKLauJuhYg7FFzBsHcN59F1UsYgIPXTI/DsjnSplWKyEQsXAqGUdE8P2QRNxl1apGRBSOtvhLAdMeOI0t3L2hhc4CXFmCsSWYLkLWwpyCWQt2MY975DDm/Xcwg0ORKgo9tFiLMiB20BHoUcZ5hjD0FUpDyVBEThC0Jjs7T0ZBfU2cyQUojwlqaZZ9P/5vaG5BVdaw6CTI+5bcwiLe1BR6cID4hYuokVFUsYgSQUsQ5VoIjeO4YVDo+RNrFhYLPgpHodR1narww5AtXet45JF7WL/lNmpWVLL3mRd4/eBHVNRXo+IxtOtGntL3UXkPXfQj0YlFiUTeUBBEAieWcEPfO+WHxe0KoHPLrs5QOfuUUlttGES8fKM9VpDLeYRBQHvLCpqb6uk9dYFYLIaUwHtNY1yjdpRCiV321ZFe0WjjYMX2agke6zvR02fo7tbT//6jqcrGFb+EhEapGiVSI8vWNgJoIuGSSMSZmV9iYHicVCJesuKCRtAiaCUoEdDRv5JrlrBUUU0fIj8LZerJSycPjdDdrf8XlzlKNwD1UNAAAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#07131d; --panel:#0e2131; --panel2:#14304a; --panel3:#0a1a28; --line:#1f3b53; --line2:#2d546d;
+  --text:#e8f1f7; --mute:#8fa9bd; --accent:#1fb5a0; --accent2:#7ff0dc;
+  --warn:#e0a33a; --bad:#d9546a; --ok:#3fbf7f; --r:10px;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-size:14px;display:flex}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Shell ---------- */
+#nav{width:232px;flex:none;background:#081a27;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px;gap:4px;overflow:auto}
+#nav .brand{padding:4px 10px 18px}
+#nav .brand b{display:block;font-size:22px;letter-spacing:.14em}
+#nav .brand span{color:var(--mute);font-size:11px}
+#nav a{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:8px;color:var(--text);text-decoration:none;border:1px solid transparent}
+#nav a:hover{background:#0d2536}
+#nav a[aria-current=page]{background:#103a42;border-color:#1b6a68;color:var(--accent2)}
+#nav a i{width:18px;text-align:center;font-style:normal;opacity:.85}
+#nav .foot{margin-top:auto;padding:12px 10px 0;color:var(--mute);font-size:11px;border-top:1px solid var(--line)}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%;overflow:auto}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:11px 26px 10px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:21px}
+header p{margin:2px 0 0;color:var(--mute);font-size:12px}
+#burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.live{color:#7ff0a8;border-color:#2b7a52}
+.chip.stale,.chip.demo,.chip.uncertain,.chip.waiting{color:var(--warn);border-color:#7a5a20}
+.chip.offline,.chip.bad{color:#ff9aab;border-color:#8a3445}
+button.chip{cursor:pointer}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#103a42;color:var(--accent2)}
+#banner{margin:10px 26px 0;padding:7px 12px;font-size:12.5px;border-radius:8px;background:#2b3b2f;border:1px solid #4d6a50;display:none}
+#banner.show{display:block}
+#banner.offline,#banner.bad{background:#3a2128;border-color:#8a3445}
+#banner.stale,#banner.demo,#banner.uncertain,#banner.waiting{background:#3a301a;border-color:#7a5a20}
+section.page{display:none;padding:18px 26px 40px}
+section.page.show{display:block}
+
+/* ---------- Components ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h2{margin:0 0 12px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.card h2.big{font-size:16px;letter-spacing:0;text-transform:none;color:var(--text)}
+.grid{display:grid;gap:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--mute)}
+.row span:last-child{font-weight:600;text-align:right}
+.badge{display:inline-block;padding:3px 10px;border-radius:6px;background:var(--panel2);font-size:11px;font-weight:700;letter-spacing:.03em}
+.badge[data-s="1"],.badge[data-s="2"],.badge[data-s="3"],.badge[data-s="4"],.badge[data-s="5"]{background:#0f5a4b;color:#8ff5df}
+.badge[data-s="6"]{background:#1a4d33;color:#9af0bd}
+.badge[data-s="7"],.badge[data-s="8"]{background:#5a2130;color:#ffb3c1}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}
+.btn:hover:not(:disabled){filter:brightness(1.2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#03231f}
+.btn.danger{background:#5a2130;border-color:#8a3445;color:#ffd0d9}
+.btn.sm{padding:6px 11px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.note{margin-top:12px;padding:10px 12px;border-left:3px solid var(--warn);background:#33291a;border-radius:4px;font-size:12px;color:#f3dfb5}
+.hint{color:var(--mute);font-size:12px;margin:0 0 12px}
+label.f{display:flex;flex-direction:column;gap:6px;color:var(--mute);font-size:12px}
+input[type=text]{background:var(--panel3);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+input:disabled{opacity:.5}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tablewrap{overflow:auto;max-height:62vh;border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--panel2);position:sticky;top:0;font-size:12px}
+td.on{color:#7ff0a8;font-weight:700}
+td.na{color:var(--mute)}
+ol.steps{list-style:none;margin:0;padding:0}
+ol.steps li{display:flex;justify-content:space-between;padding:9px 10px;border-radius:6px;color:var(--mute)}
+ol.steps li.done{color:var(--text)}
+ol.steps li.done::before{content:"✓ ";color:var(--ok)}
+ol.steps li.active{background:#103a42;color:var(--accent2);font-weight:700}
+ol.steps li.active::before{content:"▶ "}
+.empty{color:var(--mute);padding:6px 0}
+
+/* ---------- Overview (kompak: muat 1366x768 tanpa gulir) ---------- */
+#p-overview.show{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;overflow:auto;padding:10px 16px 12px}
+#p-overview .card{padding:8px 12px}
+#p-overview .card h2{margin:0 0 6px;font-size:11px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi .lbl{color:var(--mute);font-size:11px;font-weight:600}
+.kpi .val{font-size:24px;font-weight:700;margin:2px 0 0;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi .val small{font-size:12px;font-weight:600;color:var(--mute);margin-left:3px}
+.kpi .sub{color:var(--mute);font-size:11px;min-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.state .val{font-size:15px;padding-top:5px;line-height:1.3}
+.stage{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.stage .phases{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stage .btns{flex:none;flex-wrap:nowrap}
+.stage .btn{padding:7px 14px}
+.ph{display:flex;gap:9px;align-items:center;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel3);color:var(--mute);min-width:0}
+.ph .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:11px;background:var(--panel2);color:var(--mute)}
+.ph b{display:block;font-size:12.5px;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph small{font-size:10.5px;color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph.done{color:var(--text)} .ph.done .n{background:#1a4d33;color:#9af0bd}
+.ph.active{border-color:#1b6a68;background:#103a42;color:var(--accent2)} .ph.active .n{background:var(--accent);color:#03231f}
+.ov-main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:10px;flex:1;min-height:330px}
+.diagcard{display:flex;flex-direction:column;min-height:0}
+.dc-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dc-head h2{margin:0}
+.legend2{display:flex;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:11px}
+.legend2 i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dc-body{flex:1;min-height:0;display:flex}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.tcs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tc{background:var(--panel3);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.tc span{display:block;color:var(--mute);font-size:10px;font-weight:600}
+.tc b{font-size:16px;font-variant-numeric:tabular-nums}
+.tcsum{display:flex;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line);color:var(--mute);font-size:11px}
+.tcsum b{color:var(--text);font-variant-numeric:tabular-nums}
+.prs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pm{background:var(--panel3);border:1px solid var(--line);border-radius:8px;padding:4px 9px}
+.pm span{display:block;color:var(--mute);font-size:10px;font-weight:600;white-space:nowrap}
+.pm b{font-size:16px;font-variant-numeric:tabular-nums}
+.eqg{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.eq{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:12px}
+.eq span{color:var(--mute)} .eq b{font-weight:600}
+.clk{color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}.clk b{color:var(--text);font-weight:600;margin-left:4px}
+#mimic{width:100%;height:100%;display:block}
+#mimic text{fill:#f1f7fb;font-family:inherit;paint-order:stroke fill;stroke:#06121c;stroke-width:3px;stroke-linejoin:round}
+#mimic .pipe{stroke:#4f7a98;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#mimic .jk{fill:#0b2233;stroke:#2d546d;stroke-width:1.5}
+#mimic .jl{fill:#b9cfdd;font-size:11px;font-weight:700;letter-spacing:.08em}
+#mimic .ch{fill:#102c40;stroke:#4c86a6;stroke-width:2}
+#mimic .ct{fill:#cddde8;font-size:11px;font-weight:700;letter-spacing:.1em;text-anchor:middle}
+#mimic .big{stroke-width:4px;font-size:38px;font-weight:700;text-anchor:middle;font-variant-numeric:tabular-nums}
+#mimic .big .u{font-size:18px;fill:#cddde8;font-weight:600}
+#mimic .mid{font-size:15px;text-anchor:middle;fill:#e3eef6;font-variant-numeric:tabular-nums}
+#mimic .pill{fill:#14304a;stroke:#2d546d}
+#mimic .pill.run{fill:#0f5a4b;stroke:#1fb5a0}
+#mimic .pill.done{fill:#1a4d33;stroke:#3fbf7f}
+#mimic .pill.stop{fill:#5a2130;stroke:#d9546a}
+#mimic .pt{font-size:11px;font-weight:700;text-anchor:middle;letter-spacing:.05em}
+#mimic .vb{fill:#1b3347;stroke:#9bbad0;stroke-width:1.5}
+#mimic .vchip{fill:#14304a;stroke:#3b5f78}
+#mimic .vt{font-size:11px;font-weight:700;text-anchor:middle;fill:#e9f3f9}
+#mimic .vg.on .vb{fill:#1fb5a0;stroke:#7ff0dc}
+#mimic .vg.on .vchip{fill:#0f5a4b;stroke:#1fb5a0}
+#mimic .vg.on .vt{fill:#d4fff6}
+#mimic .pump{fill:#14304a;stroke:#3b5f78;stroke-width:1.5}
+#mimic .vg.on .pump{fill:#0f5a4b;stroke:#1fb5a0}
+#mimic .door{stroke:#4f7a98;stroke-width:3}
+#mimic .dv{font-size:11px;font-weight:700;text-anchor:middle}
+
+/* konfigurasi (resep/PID) & diagnostik */
+label.f .rng{color:var(--mute);font-weight:400;font-size:11px}
+input.bad{border-color:var(--bad)}
+.cfgbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.cfgbar .st{color:var(--mute);font-size:12px}
+.pillst{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.03em}
+.pillst.ok{background:#1a4d33;color:#9af0bd}.pillst.err{background:#5a2130;color:#ffb3c1}
+.pillst.off{background:var(--panel2);color:var(--mute)}.pillst.warn{background:#3a301a;color:var(--warn)}
+/* chart */
+#trendCanvas{width:100%;height:380px;display:block;background:var(--panel3);border-radius:8px}
+.legend{display:flex;gap:18px;margin-top:10px;color:var(--mute);font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+
+/* toast */
+#toast{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:20}
+#toast div{background:var(--panel2);border:1px solid var(--line);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;max-width:360px}
+#toast div.bad{border-left-color:var(--bad)}
+
+@media(max-width:1100px){.ov-main{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{flex-wrap:wrap}#p-overview.show{flex:none;overflow:visible}#mimic{height:auto}}
+@media(max-width:900px){
+  #nav{position:fixed;inset:0 auto 0 0;z-index:10;transform:translateX(-100%);transition:transform .18s}
+  #nav.open{transform:none}
+  #burger{display:inline-block}
+  header,section.page{padding-left:16px;padding-right:16px}
+  #banner{margin-left:16px;margin-right:16px}
+  .stage .phases{grid-template-columns:1fr}
+  .stage .ctl{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){#nav{transition:none}}
+
+/* ---------- tren, riwayat, perekaman, matriks katup ---------- */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;margin-bottom:10px}
+.tb-group{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.toolbar label.f{min-width:158px}
+input[type=datetime-local],select.sel{background:var(--panel3);border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--text);font:inherit;color-scheme:dark}
+#trendWrap{position:relative}
+#trendChart svg{width:100%;height:auto;display:block;background:var(--panel3);border-radius:8px}
+#trendCur{position:absolute;top:0;bottom:0;width:1px;background:#8fa9bd;opacity:.75;pointer-events:none;display:none}
+#trendTip{position:absolute;top:8px;background:#0b1f2e;border:1px solid var(--line2);border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.5;pointer-events:none;display:none;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:3}
+.recbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.recbar .grp{display:flex;gap:8px;align-items:center}
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:var(--mute);font-size:12px}
+.pager .sp{flex:1}
+.statline{color:var(--mute);font-size:12px;margin:0 0 10px;font-variant-numeric:tabular-nums}
+.statline b{color:var(--text);font-weight:600}
+.mxsum{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin:0 0 12px}
+.mxsum .st{font-size:15px;font-weight:700}
+.mxsum .pillst{font-size:12px}
+.mxlegend{display:flex;flex-wrap:wrap;gap:16px;color:var(--mute);font-size:12px;margin:10px 0 0}
+table.mx{width:100%;border-collapse:collapse}
+table.mx th,table.mx td{text-align:center;padding:7px 8px;border:1px solid var(--line);white-space:nowrap}
+table.mx thead th{background:var(--panel2);font-size:11.5px;vertical-align:bottom;position:static}
+table.mx th.vn{text-align:left;background:var(--panel2);font-size:12.5px;min-width:96px}
+table.mx th.vn small{display:block;color:var(--mute);font-weight:400;font-size:10.5px}
+table.mx .stp .n{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--panel3);margin-right:5px;font-size:10.5px}
+table.mx .stp small{display:block;color:var(--mute);font-weight:400;font-size:10.5px;min-height:13px}
+table.mx td.pl-open{color:#6fd7c6;font-size:15px}
+table.mx .done{opacity:.5}
+table.mx th.active,table.mx td.active{background:#103a42}
+table.mx thead th.active{background:#0f5a4b;color:#b8fff0}
+table.mx td.okact{color:#7ff0dc;font-weight:700}
+table.mx td.diff{background:#5a2130;color:#ffb3c1;font-weight:700}
+table.mx td.act{font-weight:700;color:var(--mute)}
+table.mx td.act.on{color:#7ff0a8}
+.legend i.sq{border-radius:3px}
+/* ---------- cetak / PDF ---------- */
+#printArea{display:none}
+@page{size:A4;margin:14mm 12mm 16mm}
+@page{@bottom-right{content:counter(page) " / " counter(pages);font-size:9px;color:#555}}
+@media print{
+  :root{color-scheme:light!important}
+  html,body{background:#fff!important;color:#000!important;height:auto!important;display:block!important;overflow:visible!important}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;font:11px/1.45 "Segoe UI",Arial,Helvetica,sans-serif;color:#111}
+  #printArea h1{font-size:19px;margin:0}
+  #printArea h2{font-size:12.5px;margin:14px 0 5px;color:#0b2a3f;border-bottom:1px solid #c9d3da;padding-bottom:3px}
+  .rp-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #0b2a3f;padding-bottom:8px;margin-bottom:10px}
+  .rp-co{font-size:10.5px;color:#4a5b66;letter-spacing:.04em}
+  .rp-logo{font-size:20px;font-weight:700;letter-spacing:.16em;color:#0b2a3f}
+  .rp-meta{border-collapse:collapse;width:100%}
+  .rp-meta td{padding:3px 6px;border-bottom:1px solid #e1e7ec;vertical-align:top}
+  .rp-meta td:first-child{width:36%;color:#4a5b66}
+  .rp-tbl{border-collapse:collapse;width:100%;font-size:9.4px}
+  .rp-tbl th,.rp-tbl td{border:1px solid #b9c4cc;padding:2.5px 5px;text-align:right;font-variant-numeric:tabular-nums}
+  .rp-tbl th{background:#e8eef2;text-align:center}
+  .rp-tbl td.l,.rp-tbl th.l{text-align:left}
+  .rp-tbl thead{display:table-header-group}
+  .rp-tbl tr{break-inside:avoid}
+  .rp-chart svg{width:100%;height:auto;display:block;border:1px solid #c9d3da}
+  .rp-note{font-size:9.5px;color:#4a5b66;margin:6px 0}
+  .rp-sign{display:flex;gap:24px;margin-top:22px;break-inside:avoid}
+  .rp-sign div{flex:1;border:1px solid #9aa9b3;height:62px;padding:4px 7px;font-size:9.5px;color:#4a5b66}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Navigasi">
+  <div class="brand"><b>MALIDAS</b><span data-i="brand.sub"></span></div>
+  <a href="#overview"><i>▦</i><span data-i="nav.overview"></span></a>
+  <a href="#cycle"><i>◉</i><span data-i="nav.cycle"></span></a>
+  <a href="#valves"><i>⌘</i><span data-i="nav.valves"></span></a>
+  <a href="#trends"><i>〰</i><span data-i="nav.trends"></span></a>
+  <a href="#history"><i>☰</i><span data-i="nav.history"></span></a>
+  <a href="#alarms"><i>⚠</i><span data-i="nav.alarms"></span></a>
+  <a href="#recipe"><i>◔</i><span data-i="nav.recipe"></span></a>
+  <a href="#pid"><i>⚙</i><span data-i="nav.pid"></span></a>
+  <a href="#diag"><i>≣</i><span data-i="nav.diag"></span></a>
+  <div class="foot" data-i="foot"></div>
+</nav>
+
+<div id="main">
+  <header>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button id="burger" data-i-aria="aria.menu">☰</button>
+      <div><h1 id="pageTitle">…</h1><p data-i="hdr.sub"></p></div>
+    </div>
+    <div class="chips">
+      <span class="chip" id="chipLink">…</span>
+      <span class="chip" id="chipData">…</span>
+      <button class="chip" id="chipRec" data-i-title="rec.chipTitle">…</button>
+      <div class="seg" role="group" data-i-aria="aria.lang"><button data-lang="id" aria-pressed="true">ID</button><button data-lang="en" aria-pressed="false">EN</button></div>
+      <button class="chip" id="chipMode" data-i-title="chip.modeTitle">…</button>
+    </div>
+  </header>
+  <div id="banner" role="status"></div>
+
+  <!-- ===== Overview (kompak 1366x768) ===== -->
+  <section class="page" id="p-overview">
+    <div class="kpis">
+      <div class="card kpi"><div class="lbl" data-i="ov.pressure"></div><div class="val"><span id="k-psia">—</span><small>psia</small></div><div class="sub" id="k-bar">&nbsp;</div></div>
+      <div class="card kpi"><div class="lbl" data-i="ov.temp"></div><div class="val"><span id="k-temp">—</span><small>°C</small></div><div class="sub" id="k-delta">&nbsp;</div></div>
+      <div class="card kpi"><div class="lbl" data-i="ov.jacket"></div><div class="val"><span id="k-jkt">—</span><small>°C</small></div><div class="sub" id="k-jp">&nbsp;</div></div>
+      <div class="card kpi"><div class="lbl" data-i="ov.target"></div><div class="val"><span id="k-sp">—</span><small>°C</small></div><div class="sub" data-i="ov.targetSub"></div></div>
+      <div class="card kpi state"><div class="lbl" data-i="ov.state"></div><div class="val"><span class="badge" data-k="cycle.code" data-f="state">—</span></div><div class="sub" id="k-times">&nbsp;</div></div>
+    </div>
+
+    <div class="card stage">
+      <div class="phases" id="phases"></div>
+      <div class="btns">
+        <button class="btn primary" data-cmd="START" data-i="cmd.start"></button>
+        <button class="btn danger" data-cmd="STOP" data-i="cmd.stop"></button>
+        <button class="btn" data-cmd="RESET" data-i="cmd.reset"></button>
+      </div>
+    </div>
+
+    <div class="ov-main">
+      <div class="card diagcard">
+        <div class="dc-head"><h2 data-i="ov.diagram" data-i-title="ov.diagHint"></h2>
+          <span class="clk"><span data-i="ov.clock"></span><b id="o-clock">—</b></span>
+          <div class="legend2"><span><i style="background:#1fb5a0"></i><span data-i="ov.legendOn"></span></span><span><i style="background:#1b3347;border:1px solid #5d7f96"></i><span data-i="ov.legendOff"></span></span></div></div>
+        <div class="dc-body"><svg id="mimic" viewBox="0 0 820 356" preserveAspectRatio="xMidYMid meet" role="img" data-i-aria="aria.diagram"></svg></div>
+      </div>
+      <div class="side">
+        <div class="card">
+          <h2 data-i="ov.tc"></h2>
+          <div class="tcs" id="tcs"></div>
+          <div class="tcsum"><span><span data-i="ov.tcAvg"></span> <b id="tc-avg">—</b></span><span><span data-i="ov.tcSpread"></span> <b id="tc-spread">—</b></span></div>
+        </div>
+        <div class="card">
+          <h2 data-i="ov.press"></h2>
+          <div class="prs">
+            <div class="pm"><span data-i="ov.pChamber"></span><b id="o-pc">—</b></div>
+            <div class="pm"><span data-i="ov.pJacket"></span><b id="o-pj">—</b></div>
+            <div class="pm"><span data-i="ov.pSeal"></span><b id="o-pa">—</b></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 data-i="ov.equip"></h2>
+          <div class="eqg">
+            <div class="eq"><span data-i="ov.heater"></span><b data-k="tel.heater" data-f="onoff">—</b></div>
+            <div class="eq"><span data-i="ov.pump"></span><b data-k="tel.pump" data-f="onoff">—</b></div>
+            <div class="eq"><span data-i="ov.door"></span><b data-k="tel.door" data-f="door">—</b></div>
+            <div class="eq"><span data-i="ov.alarm"></span><b data-k="tel.alarm" data-f="alarm">—</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cycle ===== -->
+  <section class="page" id="p-cycle">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between"><h2 class="big" data-i="cy.title"></h2><span class="badge" data-k="cycle.code" data-f="state">—</span></div>
+        <div class="row"><span data-i="cy.phase"></span><span data-k="cycle.code" data-f="state">—</span></div>
+        <div class="row"><span data-i="cy.phaseTime"></span><span class="num" data-k="cycle.subElapsed" data-f="mmss">—</span></div>
+        <div class="row"><span data-i="cy.total"></span><span class="num" data-k="cycle.cycElapsed" data-f="mmss">—</span></div>
+        <div class="row"><span data-i="ov.quality"></span><span data-k="tel.quality" data-f="q">—</span></div>
+        <div class="btns" style="margin-top:14px">
+          <button class="btn primary" data-cmd="START" data-i="cmd.start"></button>
+          <button class="btn danger" data-cmd="STOP" data-i="cmd.stop"></button>
+          <button class="btn" data-cmd="RESET" data-i="cmd.reset"></button>
+          <button class="btn" data-cmd="ACK" data-i="cmd.ack"></button>
+        </div>
+        <div class="note" data-i="cy.note"></div>
+      </div>
+      <div class="card"><h2 class="big" data-i="cy.phases"></h2><ol class="steps" id="stepList"></ol></div>
+    </div>
+  </section>
+
+  <!-- ===== Valves (matriks urutan katup) ===== -->
+  <section class="page" id="p-valves">
+    <div class="card">
+      <h2 class="big" data-i="va.title"></h2>
+      <p class="hint" data-i="va.hint"></p>
+      <div class="mxsum" id="mxSum"></div>
+      <div class="tablewrap"><table class="mx"><thead id="mxHead"></thead><tbody id="mxBody"></tbody></table></div>
+      <div class="mxlegend"><span><b style="color:#6fd7c6">●</b> <span data-i="va.legendOpen"></span></span><span><b style="color:#ffb3c1">⚠</b> <span data-i="va.legendDiff"></span></span><span><span style="display:inline-block;width:12px;height:12px;background:#103a42;border:1px solid #1b6a68;vertical-align:-2px"></span> <span data-i="va.legendActive"></span></span></div>
+    </div>
+  </section>
+
+  <!-- ===== Trends ===== -->
+  <section class="page" id="p-trends">
+    <div class="card" id="gfCard">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
+        <h2 class="big" style="margin:0" data-i="tr.title"></h2>
+        <div class="btns">
+          <div class="seg" id="gfRanges" role="group" data-i-aria="rng.aria">
+            <button data-gf="1" aria-pressed="true" data-i="rng.1h"></button><button data-gf="8" aria-pressed="false" data-i="rng.8h"></button><button data-gf="24" aria-pressed="false" data-i="rng.24h"></button><button data-gf="168" aria-pressed="false" data-i="rng.7d"></button>
+          </div>
+          <a class="btn sm" id="gfOpen" target="_blank" rel="noopener" data-i="gf.open"></a>
+        </div>
+      </div>
+      <iframe id="gfFrame" title="Grafana" style="width:100%;height:calc(100vh - 230px);min-height:420px;border:0;border-radius:8px;background:var(--panel3)"></iframe>
+      <p class="hint" style="margin:8px 0 0" data-i="gf.hint"></p>
+    </div>
+    <div class="card" id="legacyTrend" style="display:none">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="big" data-i="tr.title"></h2><span class="badge" id="trStatus">—</span></div>
+      <div class="toolbar">
+        <div class="seg" id="trRanges" role="group" data-i-aria="rng.aria"><button data-trange="live" aria-pressed="true" data-i="rng.live"></button><button data-trange="1" aria-pressed="false" data-i="rng.1h"></button><button data-trange="8" aria-pressed="false" data-i="rng.8h"></button><button data-trange="24" aria-pressed="false" data-i="rng.24h"></button></div>
+        <div class="tb-group">
+          <label class="f"><span data-i="rng.from"></span><input type="datetime-local" id="trFrom"></label>
+          <label class="f"><span data-i="rng.to"></span><input type="datetime-local" id="trTo"></label>
+          <button class="btn sm primary" id="trApply" data-i="rng.show"></button>
+        </div>
+        <div class="tb-group"><button class="btn sm" id="trClear" data-i="tr.clear"></button><button class="btn sm" id="trPrint" data-i="pr.btn"></button></div>
+      </div>
+      <p class="hint" id="trInfo">&nbsp;</p>
+      <div id="trendWrap"><div id="trendChart"></div><div id="trendCur"></div><div id="trendTip"></div></div>
+      <div class="legend"><span><i style="background:#f08a74"></i><span data-i="tr.temp"></span></span><span><i style="background:#e8d57a"></i><span data-i="tr.sp"></span></span><span><i style="background:#7ab4f5"></i><span data-i="tr.press"></span></span></div>
+    </div>
+  </section>
+
+  <!-- ===== History ===== -->
+  <section class="page" id="p-history">
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="big" data-i="rec.title"></h2><span class="pillst off" id="recPill">—</span></div>
+      <p class="hint" data-i="rec.hint"></p>
+      <div class="recbar">
+        <label class="f grp" style="flex-direction:row;align-items:center;gap:8px"><span data-i="rec.interval"></span><select class="sel" id="recInt"></select></label>
+        <button class="btn" id="recToggle">—</button>
+        <span class="hint" id="recNote" style="margin:0"></span>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between"><h2 class="big" data-i="nav.history"></h2><span class="badge" id="hStatus">—</span></div>
+      <div class="toolbar">
+        <div class="seg" id="hRanges" role="group" data-i-aria="rng.aria"><button data-hrange="1" aria-pressed="false" data-i="rng.1h"></button><button data-hrange="8" aria-pressed="false" data-i="rng.8h"></button><button data-hrange="24" aria-pressed="true" data-i="rng.24h"></button><button data-hrange="168" aria-pressed="false" data-i="rng.7d"></button></div>
+        <div class="tb-group">
+          <label class="f"><span data-i="rng.from"></span><input type="datetime-local" id="hFrom"></label>
+          <label class="f"><span data-i="rng.to"></span><input type="datetime-local" id="hTo"></label>
+          <button class="btn sm primary" id="hApply" data-i="rng.show"></button>
+        </div>
+        <div class="tb-group">
+          <label class="f"><span data-i="hi.view"></span><select class="sel" id="hView"></select></label>
+          <button class="btn sm" id="hCsv">↓ CSV</button><button class="btn sm" id="hPrint" data-i="pr.btn"></button>
+        </div>
+      </div>
+      <p class="hint" id="hInfo" style="margin-bottom:6px">&nbsp;</p>
+      <p class="statline" id="hStats">&nbsp;</p>
+      <div class="tablewrap" id="hWrap"><table><thead><tr>
+        <th data-i="hi.time"></th><th data-i="hi.temp"></th><th data-i="hi.sp"></th><th data-i="hi.press"></th><th>PID %</th>
+        <th data-i="hi.state"></th><th data-i="hi.cyc"></th><th data-i="hi.heater"></th><th>Alarm</th></tr></thead><tbody id="hRows"></tbody></table></div>
+      <div class="pager" id="hPager" style="display:none">
+        <button class="btn sm" id="pgFirst" data-i="hi.first"></button><button class="btn sm" id="pgPrev" data-i="hi.prev"></button>
+        <span id="pgInfo"></span>
+        <button class="btn sm" id="pgNext" data-i="hi.next"></button><button class="btn sm" id="pgLast" data-i="hi.last"></button>
+        <span class="sp"></span><span id="pgRows"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Alarms ===== -->
+  <section class="page" id="p-alarms">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 class="big" data-i="nav.alarms"></h2>
+        <div class="btns"><button class="btn" data-cmd="ACK" data-i="cmd.ack"></button></div></div>
+      <p class="hint" data-i="al.hint"></p>
+      <div class="tablewrap"><table><thead><tr><th data-i="hi.time"></th><th data-i="al.cat"></th><th data-i="al.code"></th><th data-i="al.msg"></th></tr></thead><tbody id="alRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ===== Recipe ===== -->
+  <section class="page" id="p-recipe">
+    <div class="card">
+      <h2 class="big" data-i="nav.recipe"></h2>
+      <p class="hint" data-i="rc.hint"></p>
+      <div class="note" id="recLock" style="display:none;margin:0 0 14px"></div>
+      <div class="form" id="recForm"></div>
+      <div class="cfgbar">
+        <button class="btn primary" id="recSave" data-i="rc.save"></button>
+        <button class="btn" id="recReload" data-i="cfg.reload"></button>
+        <button class="btn sm" data-preset="factory" data-i="rc.factory"></button>
+        <button class="btn sm" data-preset="legacy" data-i="rc.legacy"></button>
+        <span class="st" id="recStatus"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PID ===== -->
+  <section class="page" id="p-pid">
+    <div class="card">
+      <h2 class="big" data-i="title.pid"></h2>
+      <p class="hint" data-i="pd.hint"></p>
+      <div class="note" id="pdLock" style="display:none;margin:0 0 14px"></div>
+      <div class="form" id="pdForm"></div>
+      <div class="cfgbar">
+        <button class="btn primary" id="pdSave" data-i="pd.save"></button>
+        <button class="btn" id="pdReload" data-i="cfg.reload"></button>
+        <span class="st" id="pdStatus"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Diagnostics ===== -->
+  <section class="page" id="p-diag">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr));max-width:1100px">
+      <div class="card">
+        <h2 class="big" data-i="dg.server"></h2>
+        <div class="row"><span data-i="dg.version"></span><span id="g-ver">—</span></div>
+        <div class="row"><span data-i="dg.uptime"></span><span class="num" id="g-up">—</span></div>
+        <div class="row"><span data-i="dg.clients"></span><span class="num" id="g-cl">—</span></div>
+        <div class="row"><span data-i="dg.node"></span><span id="g-node">—</span></div>
+        <div class="row"><span data-i="dg.target"></span><span id="g-tgt">—</span></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between"><h2 class="big" data-i="dg.modbus"></h2><span class="pillst off" id="mb-pill">—</span></div>
+        <div class="row"><span data-i="dg.mbAddr"></span><span id="m-addr">—</span></div>
+        <div class="row"><span data-i="dg.mbLast"></span><span class="num" id="m-last">—</span></div>
+        <div class="row"><span data-i="dg.mbLat"></span><span class="num" id="m-lat">—</span></div>
+        <div class="row"><span data-i="dg.mbPoll"></span><span class="num" id="m-poll">—</span></div>
+        <div class="row"><span data-i="dg.mbErr"></span><span class="num" id="m-err">—</span></div>
+        <div class="row"><span data-i="dg.mbLastErr"></span><span id="m-lasterr" style="max-width:60%;overflow-wrap:anywhere">—</span></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between"><h2 class="big" data-i="dg.influx"></h2><span class="pillst off" id="ix-pill">—</span></div>
+        <div class="row"><span data-i="dg.ixBucket"></span><span id="x-bucket">—</span></div>
+        <div class="row"><span data-i="dg.ixRec"></span><span id="x-rec">—</span></div>
+        <div class="row"><span data-i="dg.ixInterval"></span><span class="num" id="x-int">—</span></div>
+        <div class="row"><span data-i="dg.ixWrites"></span><span class="num" id="x-ok">—</span></div>
+        <div class="row"><span data-i="dg.ixFail"></span><span class="num" id="x-fail">—</span></div>
+        <div class="row"><span data-i="dg.ixLast"></span><span class="num" id="x-last">—</span></div>
+        <div class="row"><span data-i="dg.ixErr"></span><span id="x-err" style="max-width:60%;overflow-wrap:anywhere">—</span></div>
+        <div class="cfgbar"><button class="btn" id="ixCheck" data-i="dg.ixCheck"></button></div>
+        <p class="hint" id="ix-msg" style="margin:10px 0 0"></p>
+      </div>
+      <div class="card">
+        <h2 class="big" data-i="dg.conn"></h2>
+        <div class="row"><span data-i="dg.url"></span><span id="dUrl" style="max-width:65%;overflow-wrap:anywhere">—</span></div>
+        <div class="row"><span data-i="dg.status"></span><span id="dLink">—</span></div>
+        <div class="row"><span data-i="dg.age"></span><span class="num" id="dAge">—</span></div>
+        <div class="row"><span data-i="dg.count"></span><span class="num" id="dCount">0</span></div>
+        <div class="row"><span data-i="dg.target"></span><span id="dTarget">—</span></div>
+      </div>
+      <div class="card">
+        <h2 class="big" data-i="dg.data"></h2>
+        <div class="row"><span data-i="ov.quality"></span><span data-k="tel.quality" data-f="q">—</span></div>
+        <div class="row"><span data-i="dg.ts"></span><span class="num" data-k="tel.ts" data-f="raw">—</span></div>
+        <div class="row"><span data-i="dg.code"></span><span class="num" data-k="tel.state" data-f="raw">—</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<div id="toast" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   MALIDAS SCADA frontend: HTML + WebSocket (tanpa framework)
+
+   KONTRAK PESAN (JSON)
+   Server -> klien
+     {type:"telemetry", timestamp, quality:"GOOD"|"BAD"|"UNCERTAIN",
+        data:{temperature, setpoint, pressure, jacket_temperature, pid_output,
+              cycle_state, state_name, cycle_elapsed, phase_elapsed, heater, alarm,
+              valves:{BV1:bool, ...},                       // data bisa null saat BAD
+              thermocouples?:[6 angka], jacket_pressure?, air_seal_pressure?, door_open?}}   // opsional
+     {type:"command_ack", requestId, success, message}
+     {type:"history_response", requestId, success, message?, hours, count, truncated, records:[...]}
+     {type:"recipe_response"|"pid_response", requestId, success, message, data?}   // data: nilai terbaca ulang dari register
+     {type:"influx_check_response", requestId, success, message}
+     {type:"diagnostics", timestamp, data:{version, uptime_s, clients, modbus:{...}, influx:{...}}}   // tiap 2 detik
+     {type:"error", success:false, message}
+   Klien -> server
+     {type:"recipe_get"|"pid_get"|"influx_check", requestId}
+     {type:"recipe_save", requestId, data:{setpoint, holding_min, vacuum_s, steam_s, drying_min, air_break_s}}
+     {type:"pid_save", requestId, data:{kp, ki, kd}}
+     {type:"command", requestId, action:"START"|"STOP"|"RESET"|"ACK", target}
+     {type:"history_request", requestId, hours, limit}
+
+   BAHASA: seluruh teks tampilan ada di kamus I18N di bawah (id / en). Pesan teks dari server
+   (bahasa Inggris) diterjemahkan oleh tr() saat bahasa Indonesia dipilih.
+   ===================================================================== */
+
+/* ---------- [1] KONFIGURASI ---------- */
+const QP = new URLSearchParams(location.search);
+const CFG = {
+  wsPath: QP.get('wspath') || '/dashboard/malidas/ws',       // server mandiri menerima semua path berakhiran /malidas/ws
+  host: QP.get('host') || location.host || '127.0.0.1:8080', // dibuka dari file:// -> server lokal
+  target: 'simulator',                                        // harus sama dengan MALIDAS_TARGET di backend
+  staleMs: 3500, cmdTimeoutMs: 6000, histTimeoutMs: 15000, trendMax: 3600, trendPoints: 1200, historyLimit: 5000,
+  valves: ['BV1','BV2','BV3','BV4','BV5','BV6','BV7','BV8','BV10','BV12','VP1']
+};
+const DEMO = QP.has('demo');
+/* Grafana untuk halaman Tren. Ubah uid/slug sesuai dashboard; alamat dapat diganti lewat ?grafana=http://host:3000 */
+const GF = { base: (QP.get('grafana') || ('http://' + (location.hostname || '127.0.0.1') + ':3000')).replace(/\/+$/,''),
+             uid: 'malidas-trend', slug: 'malidas-trend', hours: 1, loaded: '' };
+const RUNNING = [1,2,3,4,5], STARTABLE = [0,6,7], RESETTABLE = [0,6,7,8];
+const PSI_PER_BAR = 14.5038, KGCM2_PER_BAR = 1.019716, ATM_BAR = 1.01325;
+
+/* ---------- [2] BAHASA ---------- */
+const I18N = {
+ id:{
+  'brand.sub':'HMI industri · simulator','foot':'Mode simulator. Tidak ada keluaran keselamatan PLC.','hdr.sub':'Ruang sterilisasi · tampilan proses',
+  'nav.overview':'Ringkasan','nav.cycle':'Kontrol Siklus','nav.valves':'Urutan Katup','nav.trends':'Tren','nav.history':'Data Historis','nav.alarms':'Alarm & Kejadian','nav.recipe':'Resep & Waktu','nav.pid':'PID','nav.diag':'Sistem & Diagnostik',
+  'title.overview':'Ringkasan Proses','title.cycle':'Kontrol Siklus','title.valves':'Urutan Katup','title.trends':'Tren','title.history':'Data Historis','title.alarms':'Alarm & Kejadian','title.recipe':'Resep & Waktu','title.pid':'Pengaturan PID','title.diag':'Sistem & Diagnostik',
+  'aria.menu':'Buka menu','aria.lang':'Bahasa','aria.diagram':'Diagram proses ruang sterilisasi',
+  'chip.modeTitle':'Ganti mode langsung / demo','chip.mode.live':'Mode: LANGSUNG','chip.mode.demo':'Mode: DEMO','chip.data':'DATA: {0}',
+  'link.live':'TERHUBUNG','link.waiting':'MENUNGGU DATA','link.stale':'DATA KEDALUWARSA','link.offline':'TERPUTUS','link.demo':'MODE DEMO','link.bad':'DATA TIDAK VALID','link.uncertain':'DATA TIDAK PASTI',
+  'q.GOOD':'BAIK','q.BAD':'BURUK','q.UNCERTAIN':'TIDAK PASTI',
+  'banner.offline':'Tidak terhubung ke server. Mencoba menyambung ulang…','banner.waiting':'Terhubung. Menunggu telemetri pertama…',
+  'banner.stale':'Tidak ada telemetri masuk lebih dari {0} detik. Nilai di layar mungkin sudah usang; perintah dinonaktifkan.',
+  'banner.bad':'Server terhubung, tetapi komunikasi Modbus ke simulator/PLC gagal (kualitas BURUK). Nilai yang tampil adalah nilai valid terakhir; perintah dinonaktifkan.',
+  'banner.uncertain':'Data tidak pasti: nilai di luar rentang atau status tidak dikenal. Perintah dinonaktifkan.',
+  'banner.demo':'Mode demo: data berasal dari simulator di browser, bukan dari server.',
+  'state.0':'SIAGA','state.1':'KONDISIONING','state.2':'PENAHANAN','state.3':'PEMBUANGAN UAP','state.4':'PENGERINGAN','state.5':'PELEPASAN UDARA','state.6':'SELESAI','state.7':'BERHENTI','state.8':'ALARM',
+  'ph.evac':'Evakuasi Udara','ph.hold':'Penahanan','ph.dry':'Pengeringan','ph.done':'Selesai','ph.active':'Berjalan','ph.pending':'Menunggu',
+  'ph.1':'Kondisioning (vakum, uap, pemanasan)','ph.2':'Penahanan','ph.3':'Pembuangan uap','ph.4':'Pengeringan','ph.5':'Pelepasan udara','ph.6':'Selesai',
+  'cmd.start':'▶ Mulai','cmd.stop':'■ Hentikan','cmd.reset':'↺ Atur Ulang','cmd.ack':'Akui Alarm',
+  'cmdname.START':'MULAI','cmdname.STOP':'HENTIKAN','cmdname.RESET':'ATUR ULANG','cmdname.ACK':'AKUI ALARM',
+  'on':'HIDUP','off':'MATI','open':'TERBUKA','closed':'TERTUTUP','normal':'NORMAL','alarm':'ALARM',
+  'ov.pressure':'Tekanan Ruang','ov.temp':'Suhu Ruang','ov.jacket':'Suhu Jaket','ov.target':'Suhu Target','ov.targetSub':'Target tahap penahanan','ov.state':'Status Siklus',
+  'ov.barA':'{0} bar(a)','ov.delta':'Selisih terhadap target {0} °C','ov.jacketSub':'Tekanan jaket {0} kg/cm²','ov.times':'Tahap {0} · Siklus {1}',
+  'ov.stage':'Tahap Proses','ov.diagram':'Diagram Proses','ov.legendOn':'Terbuka / HIDUP','ov.legendOff':'Tertutup / MATI',
+  'ov.diagHint':'Status katup dibaca dari register PLC/simulator. Belum dibedakan antara perintah dan umpan balik fisik.',
+  'ov.tc':'Termokopel (°C)','ov.tcAvg':'Rata-rata','ov.tcSpread':'Selisih maks–min','ov.press':'Tekanan (kg/cm²)','ov.pChamber':'Ruang (relatif)','ov.pJacket':'Jaket','ov.pSeal':'Segel udara',
+  'ov.equip':'Status Peralatan','ov.heater':'Pemanas','ov.pump':'Pompa vakum','ov.door':'Pintu','ov.alarm':'Alarm','ov.quality':'Kualitas data','ov.clock':'Waktu server',
+  'svg.chamber':'RUANG STERILISASI','svg.jacket':'JAKET','svg.pump':'POMPA VAKUM','svg.door':'PINTU',
+  'cy.title':'Siklus Otomatis','cy.phase':'Tahap (status)','cy.phaseTime':'Waktu tahap','cy.total':'Waktu siklus total','cy.phases':'Tahap Siklus',
+  'cy.note':'Tombol hanya aktif jika status siklus mengizinkan dan kualitas data BAIK. Server tetap memvalidasi ulang setiap perintah. Balasan perintah muncul sebagai notifikasi di pojok kanan bawah.',
+  'va.hint':'Status dibaca dari register katup PLC/simulator. Umpan balik aktuator fisik belum tersedia.','va.valve':'Katup','va.status':'Status',
+  'tr.title':'Tren Langsung','tr.clear':'Bersihkan','tr.hint':'titik data sejak halaman dibuka (hanya data berkualitas BAIK). Riwayat jangka panjang ada di halaman Data Historis.',
+  'tr.temp':'Suhu (°C)','tr.sp':'Target (°C)','tr.press':'Tekanan (bar a)','tr.wait':'Menunggu data…',
+  'hi.hint':'Data diminta ke server lewat <code>history_request</code> (jam terakhir, maksimal 5000 rekaman).','hi.r1':'1 jam','hi.r8':'8 jam','hi.r24':'24 jam','hi.r168':'7 hari','hi.load':'↻ Muat',
+  'hi.time':'Waktu (WIB)','hi.temp':'Suhu °C','hi.sp':'Target °C','hi.press':'Tekanan bar','hi.state':'Status','hi.cyc':'Waktu siklus (dtk)','hi.heater':'Pemanas',
+  'hi.loading':'MEMUAT','hi.ok':'OK','hi.fail':'GAGAL','hi.timeout':'WAKTU HABIS','hi.info':'{0} rekaman · {1} jam terakhir · diperbarui {2}','hi.trunc':' · terpotong oleh batas jumlah rekaman',
+  'hi.disabled':'Historian (InfluxDB) belum diaktifkan di server. Atur INFLUX_ENABLED=true.','hi.failMsg':'Gagal memuat riwayat: {0}','hi.empty':'Tidak ada data.','hi.noExport':'Belum ada data untuk diekspor.','hi.busy':'Permintaan riwayat sebelumnya masih berjalan.',
+  'al.hint':'Kejadian dibuat di browser dari perubahan telemetri dan balasan perintah selama halaman terbuka. Riwayat permanen belum tersedia di server. Ini bukan sistem keselamatan.',
+  'al.cat':'Kategori','al.code':'Kode','al.msg':'Pesan','al.empty':'Belum ada kejadian.',
+  'cat.SISTEM':'Sistem','cat.DATA':'Data','cat.STATE':'Status siklus','cat.ALARM':'Alarm','cat.COMMAND':'Perintah',
+  'ev.TELEMETRY_START':'Telemetri pertama diterima','ev.TELEMETRY_START2':'Telemetri pertama diterima · status {0}','ev.QUALITY':'Kualitas data: {0} → {1}','ev.STATE':'Status: {0} → {1}','ev.ALARM_ON':'Alarm aktif','ev.ALARM_OFF':'Alarm kembali normal',
+  'rc.note':'Belum tersedia: kontrak pesan server saat ini hanya mencakup telemetri, perintah, dan riwayat. Halaman ini menunggu pesan resep dari server.',
+  'rc.sp':'Suhu target (°C)','rc.hold':'Penahanan (menit)','rc.vac':'Langkah vakum (detik)','rc.steam':'Pulsa uap (detik)','rc.dry':'Pengeringan (menit)','rc.air':'Pelepasan udara (detik)','rc.save':'Simpan resep',
+  'pd.note':'Belum tersedia: server belum menyediakan pesan untuk membaca atau mengubah parameter PID. Nilai keluaran PID saat ini tampil di halaman Riwayat.','pd.save':'Simpan PID',
+  'dg.conn':'Koneksi frontend ke server','dg.url':'URL WebSocket','dg.status':'Status','dg.age':'Telemetri terakhir','dg.count':'Pesan diterima','dg.target':'Target perintah','dg.data':'Data proses','dg.ts':'Waktu server (UTC)','dg.code':'Kode status siklus',
+  'dg.demoUrl':'(simulator di browser)','dg.ago':'{0} dtk lalu',
+  'toast.offline':'Server tidak terhubung. Permintaan tidak dikirim.','toast.notAllowed':'Perintah {0} tidak diizinkan pada kondisi saat ini.','toast.cmdTimeout':'Tidak ada balasan untuk perintah {0} (waktu habis).','toast.rejected':'Ditolak: {0}','toast.server':'Server: {0}'
+ },
+ en:{
+  'brand.sub':'Industrial HMI · simulator','foot':'Simulator mode. No PLC safety outputs.','hdr.sub':'Sterilization chamber · process view',
+  'nav.overview':'Overview','nav.cycle':'Cycle Control','nav.valves':'Valve Sequence','nav.trends':'Trends','nav.history':'Historical Data','nav.alarms':'Alarms & Events','nav.recipe':'Recipe & Timer','nav.pid':'PID','nav.diag':'System & Diagnostics',
+  'title.overview':'Process Overview','title.cycle':'Cycle Control','title.valves':'Valve Sequence','title.trends':'Trends','title.history':'Historical Data','title.alarms':'Alarms & Events','title.recipe':'Recipe & Timer','title.pid':'PID Settings','title.diag':'System & Diagnostics',
+  'aria.menu':'Open menu','aria.lang':'Language','aria.diagram':'Sterilization chamber process diagram',
+  'chip.modeTitle':'Switch live / demo mode','chip.mode.live':'Mode: LIVE','chip.mode.demo':'Mode: DEMO','chip.data':'DATA: {0}',
+  'link.live':'CONNECTED','link.waiting':'WAITING FOR DATA','link.stale':'STALE DATA','link.offline':'DISCONNECTED','link.demo':'DEMO MODE','link.bad':'INVALID DATA','link.uncertain':'UNCERTAIN DATA',
+  'q.GOOD':'GOOD','q.BAD':'BAD','q.UNCERTAIN':'UNCERTAIN',
+  'banner.offline':'Not connected to the server. Retrying…','banner.waiting':'Connected. Waiting for the first telemetry…',
+  'banner.stale':'No telemetry received for more than {0} s. Values may be outdated; commands are disabled.',
+  'banner.bad':'Server connected, but Modbus communication to the simulator/PLC failed (quality BAD). Displayed values are the last valid ones; commands are disabled.',
+  'banner.uncertain':'Uncertain data: value out of range or unknown state. Commands are disabled.',
+  'banner.demo':'Demo mode: data comes from an in-browser simulator, not from the server.',
+  'state.0':'IDLE','state.1':'CONDITIONING','state.2':'HOLDING','state.3':'EXHAUST','state.4':'DRYING','state.5':'AIR BREAK','state.6':'COMPLETE','state.7':'STOPPED','state.8':'ALARM',
+  'ph.evac':'Air Evacuation','ph.hold':'Holding','ph.dry':'Drying','ph.done':'Done','ph.active':'In progress','ph.pending':'Pending',
+  'ph.1':'Conditioning (vacuum, steam, heating)','ph.2':'Holding','ph.3':'Exhaust','ph.4':'Drying','ph.5':'Air break','ph.6':'Complete',
+  'cmd.start':'▶ Start','cmd.stop':'■ Stop','cmd.reset':'↺ Reset','cmd.ack':'Acknowledge Alarm',
+  'cmdname.START':'START','cmdname.STOP':'STOP','cmdname.RESET':'RESET','cmdname.ACK':'ACKNOWLEDGE',
+  'on':'ON','off':'OFF','open':'OPEN','closed':'CLOSED','normal':'NORMAL','alarm':'ALARM',
+  'ov.pressure':'Chamber Pressure','ov.temp':'Chamber Temperature','ov.jacket':'Jacket Temperature','ov.target':'Setpoint','ov.targetSub':'Holding phase target','ov.state':'Cycle Status',
+  'ov.barA':'{0} bar(a)','ov.delta':'Deviation from setpoint {0} °C','ov.jacketSub':'Jacket pressure {0} kg/cm²','ov.times':'Phase {0} · Cycle {1}',
+  'ov.stage':'Process Stage','ov.diagram':'Process Diagram','ov.legendOn':'Open / ON','ov.legendOff':'Closed / OFF',
+  'ov.diagHint':'Valve status is read from the PLC/simulator registers. Command and physical feedback are not distinguished yet.',
+  'ov.tc':'Thermocouples (°C)','ov.tcAvg':'Average','ov.tcSpread':'Max–min spread','ov.press':'Pressure (kg/cm²)','ov.pChamber':'Chamber (gauge)','ov.pJacket':'Jacket','ov.pSeal':'Air seal',
+  'ov.equip':'Equipment Status','ov.heater':'Heater','ov.pump':'Vacuum pump','ov.door':'Door','ov.alarm':'Alarm','ov.quality':'Data quality','ov.clock':'Server time',
+  'svg.chamber':'STERILIZATION CHAMBER','svg.jacket':'JACKET','svg.pump':'VACUUM PUMP','svg.door':'DOOR',
+  'cy.title':'Automatic Cycle','cy.phase':'Phase (state)','cy.phaseTime':'Phase time','cy.total':'Total cycle time','cy.phases':'Cycle Phases',
+  'cy.note':'Buttons are enabled only when the cycle state allows it and data quality is GOOD. The server re-validates every command. Replies appear as notifications at the bottom right.',
+  'va.hint':'Status is read from the PLC/simulator valve register. Physical actuator feedback is not available yet.','va.valve':'Valve','va.status':'Status',
+  'tr.title':'Live Trend','tr.clear':'Clear','tr.hint':'data points since the page was opened (GOOD quality data only). Long-term history is on the Historical Data page.',
+  'tr.temp':'Temperature (°C)','tr.sp':'Setpoint (°C)','tr.press':'Pressure (bar a)','tr.wait':'Waiting for data…',
+  'hi.hint':'Data is requested from the server via <code>history_request</code> (last hours, up to 5000 records).','hi.r1':'1 h','hi.r8':'8 h','hi.r24':'24 h','hi.r168':'7 d','hi.load':'↻ Load',
+  'hi.time':'Time (WIB)','hi.temp':'Temp °C','hi.sp':'SP °C','hi.press':'Pressure bar','hi.state':'State','hi.cyc':'Cycle time (s)','hi.heater':'Heater',
+  'hi.loading':'LOADING','hi.ok':'OK','hi.fail':'FAILED','hi.timeout':'TIMEOUT','hi.info':'{0} records · last {1} h · updated {2}','hi.trunc':' · truncated by the record limit',
+  'hi.disabled':'Historian (InfluxDB) is not enabled on the server. Set INFLUX_ENABLED=true.','hi.failMsg':'Failed to load history: {0}','hi.empty':'No data.','hi.noExport':'No data to export.','hi.busy':'The previous history request is still running.',
+  'al.hint':'Events are generated in the browser from telemetry changes and command replies while the page is open. Permanent history is not available on the server yet. This is not a safety system.',
+  'al.cat':'Category','al.code':'Code','al.msg':'Message','al.empty':'No events yet.',
+  'cat.SISTEM':'System','cat.DATA':'Data','cat.STATE':'Cycle state','cat.ALARM':'Alarm','cat.COMMAND':'Command',
+  'ev.TELEMETRY_START':'First telemetry received','ev.TELEMETRY_START2':'First telemetry received · state {0}','ev.QUALITY':'Data quality: {0} → {1}','ev.STATE':'State: {0} → {1}','ev.ALARM_ON':'Alarm active','ev.ALARM_OFF':'Alarm back to normal',
+  'rc.note':'Not available yet: the server message contract currently covers only telemetry, commands and history. This page is waiting for recipe messages from the server.',
+  'rc.sp':'Setpoint (°C)','rc.hold':'Holding (min)','rc.vac':'Vacuum step (s)','rc.steam':'Steam pulse (s)','rc.dry':'Drying (min)','rc.air':'Air break (s)','rc.save':'Save recipe',
+  'pd.note':'Not available yet: the server does not provide messages to read or change PID parameters. The PID output value is shown on the Historical Data page.','pd.save':'Save PID',
+  'dg.conn':'Frontend connection to the server','dg.url':'WebSocket URL','dg.status':'Status','dg.age':'Last telemetry','dg.count':'Messages received','dg.target':'Command target','dg.data':'Process data','dg.ts':'Server time (UTC)','dg.code':'Cycle state code',
+  'dg.demoUrl':'(in-browser simulator)','dg.ago':'{0} s ago',
+  'toast.offline':'Server not connected. Request not sent.','toast.notAllowed':'Command {0} is not allowed in the current condition.','toast.cmdTimeout':'No reply for command {0} (timeout).','toast.rejected':'Rejected: {0}','toast.server':'Server: {0}'
+ }
+};
+Object.assign(I18N.id, {
+ 'cfg.reload':'Muat ulang','cfg.loading':'Memuat…','cfg.saving':'Menyimpan…','cfg.loadedAt':'Dimuat {0}','cfg.savedAt':'Disimpan {0}',
+ 'cfg.running':'Parameter tidak dapat diubah saat siklus berjalan (status {0}).','cfg.offline':'Perubahan hanya dapat disimpan saat terhubung dan kualitas data BAIK.',
+ 'cfg.invalid':'{0}: masukkan angka antara {1} dan {2}.','cfg.timeout':'Tidak ada balasan dari server (waktu habis).',
+ 'rc.hint':'Parameter ditulis ke register PLC/simulator (alamat 200–205) lalu dibaca ulang untuk verifikasi. Setiap perubahan dicatat di log audit server. Nilai ini bukan validasi sterilisasi.',
+ 'rc.factory':'Pabrik 127 °C','rc.legacy':'Lama 105 °C (hanya suhu)',
+ 'pd.hint':'Parameter ditulis ke register PLC/simulator (alamat 210–212) lalu dibaca ulang untuk verifikasi. Setiap perubahan dicatat di log audit server.',
+ 'f.setpoint':'Suhu target (°C)','f.holding_min':'Penahanan (menit)','f.vacuum_s':'Langkah vakum (detik)','f.steam_s':'Pulsa uap (detik)','f.drying_min':'Pengeringan (menit)','f.air_break_s':'Pelepasan udara (detik)','f.kp':'Kp','f.ki':'Ki','f.kd':'Kd',
+ 'ev.CFG_SAVED_recipe':'Resep disimpan','ev.CFG_SAVED_pid':'Parameter PID disimpan',
+ 'dg.server':'Server','dg.version':'Versi','dg.uptime':'Waktu aktif','dg.clients':'Klien WebSocket','dg.node':'Node.js',
+ 'dg.modbus':'Koneksi Modbus','dg.mbAddr':'Alamat','dg.mbAddrFmt':'{0}:{1} · unit {2} · {3} register','dg.mbLast':'Baca sukses terakhir','dg.mbLat':'Waktu baca','dg.mbErr':'Jumlah gagal baca','dg.mbLastErr':'Kesalahan terakhir','dg.mbPoll':'Interval polling',
+ 'mb.up':'TERHUBUNG','mb.down':'TERPUTUS',
+ 'dg.influx':'Historian (InfluxDB)','ix.ok':'NORMAL','ix.error':'GANGGUAN','ix.disabled':'NONAKTIF','ix.unknown':'BELUM ADA DATA',
+ 'dg.ixBucket':'Bucket','dg.ixInterval':'Interval rekam','dg.ixWrites':'Penulisan berhasil','dg.ixFail':'Penulisan gagal','dg.ixLast':'Penulisan terakhir','dg.ixErr':'Kesalahan terakhir','dg.ixCheck':'Cek InfluxDB',
+ 'dg.never':'belum pernah','dg.none':'tidak ada','u.d':' hr','u.h':' j','u.m':' mnt','u.s':' dtk','dg.ms':'{0} ms','dg.sec':'{0} dtk',
+ 'hi.disabled':'Historian (InfluxDB) belum diaktifkan di server. Atur INFLUX_ENABLED=true di file .env.',
+ 'gf.open':'Buka di Grafana ↗','gf.hint':'Tren ditampilkan oleh Grafana dari data InfluxDB. Jika kosong: pastikan Grafana berjalan (port 3000), embed diaktifkan, dan perekaman data menyala.'
+});
+Object.assign(I18N.en, {
+ 'cfg.reload':'Reload','cfg.loading':'Loading…','cfg.saving':'Saving…','cfg.loadedAt':'Loaded {0}','cfg.savedAt':'Saved {0}',
+ 'cfg.running':'Parameters cannot be changed while the cycle is running (state {0}).','cfg.offline':'Changes can only be saved while connected with GOOD data quality.',
+ 'cfg.invalid':'{0}: enter a number between {1} and {2}.','cfg.timeout':'No reply from the server (timeout).',
+ 'rc.hint':'Parameters are written to the PLC/simulator registers (addresses 200–205) and read back for verification. Every change is recorded in the server audit log. These values are not a sterilization validation.',
+ 'rc.factory':'Factory 127 °C','rc.legacy':'Legacy 105 °C (temperature only)',
+ 'pd.hint':'Parameters are written to the PLC/simulator registers (addresses 210–212) and read back for verification. Every change is recorded in the server audit log.',
+ 'f.setpoint':'Setpoint (°C)','f.holding_min':'Holding (min)','f.vacuum_s':'Vacuum step (s)','f.steam_s':'Steam pulse (s)','f.drying_min':'Drying (min)','f.air_break_s':'Air break (s)','f.kp':'Kp','f.ki':'Ki','f.kd':'Kd',
+ 'ev.CFG_SAVED_recipe':'Recipe saved','ev.CFG_SAVED_pid':'PID parameters saved',
+ 'dg.server':'Server','dg.version':'Version','dg.uptime':'Uptime','dg.clients':'WebSocket clients','dg.node':'Node.js',
+ 'dg.modbus':'Modbus Connection','dg.mbAddr':'Address','dg.mbAddrFmt':'{0}:{1} · unit {2} · {3} registers','dg.mbLast':'Last successful read','dg.mbLat':'Read time','dg.mbErr':'Failed reads','dg.mbLastErr':'Last error','dg.mbPoll':'Polling interval',
+ 'mb.up':'CONNECTED','mb.down':'DISCONNECTED',
+ 'dg.influx':'Historian (InfluxDB)','ix.ok':'NORMAL','ix.error':'FAULT','ix.disabled':'DISABLED','ix.unknown':'NO DATA YET',
+ 'dg.ixBucket':'Bucket','dg.ixInterval':'Recording interval','dg.ixWrites':'Successful writes','dg.ixFail':'Failed writes','dg.ixLast':'Last write','dg.ixErr':'Last error','dg.ixCheck':'Check InfluxDB',
+ 'dg.never':'never','dg.none':'none','u.d':' d','u.h':' h','u.m':' m','u.s':' s','dg.ms':'{0} ms','dg.sec':'{0} s',
+ 'hi.disabled':'Historian (InfluxDB) is not enabled on the server. Set INFLUX_ENABLED=true in the .env file.',
+ 'gf.open':'Open in Grafana ↗','gf.hint':'The trend is rendered by Grafana from InfluxDB data. If empty: make sure Grafana is running (port 3000), embedding is enabled and data recording is on.'
+});
+Object.assign(I18N.id, {
+ 'rec.chipOn':'● REKAM · {0}','rec.chipOff':'○ REKAM MATI','rec.chipNA':'REKAM —','rec.chipTitle':'Status perekaman data. Klik untuk membuka pengaturan perekaman.',
+ 'banner.recOff':'Perekaman data dihentikan saat siklus berjalan: data siklus ini tidak tersimpan di historian.',
+ 'rec.title':'Perekaman Data','rec.hint':'Data proses direkam ke historian (InfluxDB) pada interval yang dipilih. Setiap perubahan dicatat di log audit server.',
+ 'rec.on':'MEREKAM','rec.off':'BERHENTI','rec.na':'HISTORIAN NONAKTIF','rec.interval':'Interval rekam','rec.start':'● Mulai Rekam','rec.stop':'■ Hentikan Rekam',
+ 'rec.confirmStop':'Siklus sedang berjalan. Jika perekaman dihentikan, data siklus ini tidak tersimpan. Hentikan perekaman?',
+ 'rec.noHist':'Aktifkan historian (INFLUX_ENABLED=true di file .env) untuk memakai perekaman.','rec.offNote':'Perekaman dihentikan: tidak ada data baru yang disimpan.',
+ 'ix.paused':'DIJEDA','dg.ixRec':'Perekaman','dg.recOn':'Merekam','dg.recOff':'Berhenti',
+ 'rng.aria':'Skala waktu','rng.live':'Langsung','rng.1h':'1 jam','rng.8h':'8 jam','rng.24h':'24 jam','rng.7d':'7 hari','rng.from':'Dari (WIB)','rng.to':'Sampai (WIB)','rng.show':'Tampilkan',
+ 'rng.invalid':'Rentang waktu tidak valid: waktu awal harus sebelum waktu akhir.','rng.tooWide':'Rentang waktu maksimum adalah 31 hari.',
+ 'tr.title':'Tren Proses','tr.clear':'Bersihkan data langsung',
+ 'tr.infoLive':'Mode langsung: {0} titik sejak halaman dibuka (maks. 1 jam), hanya data berkualitas BAIK.','tr.info':'{0} titik · {1} – {2}','tr.avg':' · rata-rata per {0} dtk',
+ 'tr.fallback':'Historian nonaktif: menampilkan data langsung dari memori browser, hanya sejak halaman dibuka.','tr.noData':'Tidak ada data pada rentang ini.','tr.loading':'Memuat data tren…',
+ 'hi.view':'Tampilan','hi.continuous':'Kontinu (gulir)','hi.perpage':'{0} baris / halaman','hi.first':'« Awal','hi.prev':'‹ Sebelumnya','hi.next':'Berikutnya ›','hi.last':'Akhir »',
+ 'hi.pager':'Halaman {0} dari {1}','hi.rowsOf':'Baris {0}–{1} dari {2}','hi.info2':'{0} rekaman · {1} – {2}',
+ 'hi.stats':'Suhu ruang: min <b>{0}</b> · maks <b>{1}</b> · rata-rata <b>{2}</b> °C &nbsp;|&nbsp; Tekanan: maks <b>{3}</b> bar',
+ 'hi.hint':'Data diminta ke server (maks. 5000 baris). Jika rentang waktu panjang, data dirata-ratakan otomatis per jendela waktu tertentu dan ini ditampilkan di bawah.',
+ 'va.title':'Matriks Urutan Katup','va.hint':'Baris = katup, kolom = langkah proses. Tanda ● berarti katup seharusnya terbuka pada langkah itu. Kolom berwarna adalah langkah yang sedang berjalan, dan kolom "Aktual" menunjukkan status katup sekarang. Rencana urutan dapat disesuaikan di VALVE_PLAN pada index.html.',
+ 'va.active':'Langkah aktif','va.none':'Tidak ada siklus berjalan','va.noSub':'Informasi langkah proses tidak tersedia dari server (butuh MODBUS_REGS=23).','va.pulse':'pulsa {0}/{1}',
+ 'va.match':'Semua katup sesuai rencana','va.mismatch':'{0} katup tidak sesuai: {1}','va.actual':'Aktual','va.vp1':'Pompa vakum',
+ 'va.legendOpen':'Dibuka menurut rencana','va.legendDiff':'Tidak sesuai rencana','va.legendActive':'Langkah sedang berjalan',
+ 'step.1':'Vakum','step.2':'Uap','step.3':'Pemanasan','step.4':'Penahanan','step.5':'Buang Uap','step.6':'Pengeringan','step.7':'Lepas Udara',
+ 'pr.btn':'🖨 Cetak / PDF','pr.hint':'Pada jendela cetak, pilih tujuan "Simpan sebagai PDF".',
+ 'pr.trendTitle':'Laporan Tren Proses','pr.histTitle':'Laporan Data Historis','pr.company':'PT. MALIDAS · SCADA Chamber Sterilisasi',
+ 'pr.range':'Rentang waktu (WIB)','pr.res':'Resolusi data','pr.raw':'Data mentah (sesuai interval rekam)','pr.avgN':'Rata-rata per {0} detik','pr.points':'Jumlah titik data',
+ 'pr.source':'Sumber data','pr.srcInflux':'Historian InfluxDB','pr.srcLive':'Data langsung (memori browser)','pr.printed':'Dicetak','pr.stats':'Ringkasan statistik',
+ 'pr.param':'Parameter','pr.min':'Minimum','pr.max':'Maksimum','pr.avg':'Rata-rata','pr.unit':'Satuan','pr.signPrep':'Disiapkan oleh','pr.signCheck':'Diperiksa oleh','pr.signHint':'Nama / tanda tangan / tanggal',
+ 'pr.noData':'Tidak ada data untuk dicetak.','pr.note':'Catatan: data dirata-ratakan, sehingga puncak atau lembah sesaat dapat tidak terlihat.','pr.allRows':'Seluruh {0} baris data yang dimuat dicetak pada laporan ini.',
+ 'pr.chart':'Grafik'
+});
+Object.assign(I18N.en, {
+ 'rec.chipOn':'● REC · {0}','rec.chipOff':'○ REC OFF','rec.chipNA':'REC —','rec.chipTitle':'Data recording status. Click to open the recording settings.',
+ 'banner.recOff':'Data recording is stopped while a cycle is running: this cycle is not being saved to the historian.',
+ 'rec.title':'Data Recording','rec.hint':'Process data is recorded to the historian (InfluxDB) at the selected interval. Every change is written to the server audit log.',
+ 'rec.on':'RECORDING','rec.off':'STOPPED','rec.na':'HISTORIAN DISABLED','rec.interval':'Recording interval','rec.start':'● Start Recording','rec.stop':'■ Stop Recording',
+ 'rec.confirmStop':'A cycle is running. If recording is stopped, this cycle will not be saved. Stop recording?',
+ 'rec.noHist':'Enable the historian (INFLUX_ENABLED=true in the .env file) to use recording.','rec.offNote':'Recording is stopped: no new data is being saved.',
+ 'ix.paused':'PAUSED','dg.ixRec':'Recording','dg.recOn':'Recording','dg.recOff':'Stopped',
+ 'rng.aria':'Time scale','rng.live':'Live','rng.1h':'1 h','rng.8h':'8 h','rng.24h':'24 h','rng.7d':'7 d','rng.from':'From (WIB)','rng.to':'To (WIB)','rng.show':'Show',
+ 'rng.invalid':'Invalid time range: the start must be before the end.','rng.tooWide':'The maximum time range is 31 days.',
+ 'tr.title':'Process Trend','tr.clear':'Clear live data',
+ 'tr.infoLive':'Live mode: {0} points since the page was opened (up to 1 h), GOOD quality data only.','tr.info':'{0} points · {1} – {2}','tr.avg':' · averaged per {0} s',
+ 'tr.fallback':'Historian disabled: showing live data from browser memory, only since the page was opened.','tr.noData':'No data in this range.','tr.loading':'Loading trend data…',
+ 'hi.view':'View','hi.continuous':'Continuous (scroll)','hi.perpage':'{0} rows / page','hi.first':'« First','hi.prev':'‹ Previous','hi.next':'Next ›','hi.last':'Last »',
+ 'hi.pager':'Page {0} of {1}','hi.rowsOf':'Rows {0}–{1} of {2}','hi.info2':'{0} records · {1} – {2}',
+ 'hi.stats':'Chamber temperature: min <b>{0}</b> · max <b>{1}</b> · avg <b>{2}</b> °C &nbsp;|&nbsp; Pressure: max <b>{3}</b> bar',
+ 'hi.hint':'Data is requested from the server (up to 5000 rows). For long time ranges the data is averaged automatically per time window, which is shown below.',
+ 'va.title':'Valve Sequence Matrix','va.hint':'Rows = valves, columns = process steps. A ● means the valve should be open in that step. The highlighted column is the running step, and the "Actual" column shows each valve now. The step plan can be adjusted in VALVE_PLAN in index.html.',
+ 'va.active':'Active step','va.none':'No cycle running','va.noSub':'Process step information is not available from the server (requires MODBUS_REGS=23).','va.pulse':'pulse {0}/{1}',
+ 'va.match':'All valves match the plan','va.mismatch':'{0} valve(s) differ from the plan: {1}','va.actual':'Actual','va.vp1':'Vacuum pump',
+ 'va.legendOpen':'Open per plan','va.legendDiff':'Differs from plan','va.legendActive':'Running step',
+ 'step.1':'Vacuum','step.2':'Steam','step.3':'Heating','step.4':'Holding','step.5':'Exhaust','step.6':'Drying','step.7':'Air Break',
+ 'pr.btn':'🖨 Print / PDF','pr.hint':'In the print dialog, choose "Save as PDF" as the destination.',
+ 'pr.trendTitle':'Process Trend Report','pr.histTitle':'Historical Data Report','pr.company':'PT. MALIDAS · Sterilization Chamber SCADA',
+ 'pr.range':'Time range (WIB)','pr.res':'Data resolution','pr.raw':'Raw data (as recorded)','pr.avgN':'Averaged per {0} seconds','pr.points':'Number of data points',
+ 'pr.source':'Data source','pr.srcInflux':'InfluxDB historian','pr.srcLive':'Live data (browser memory)','pr.printed':'Printed','pr.stats':'Statistical summary',
+ 'pr.param':'Parameter','pr.min':'Minimum','pr.max':'Maximum','pr.avg':'Average','pr.unit':'Unit','pr.signPrep':'Prepared by','pr.signCheck':'Checked by','pr.signHint':'Name / signature / date',
+ 'pr.noData':'No data to print.','pr.note':'Note: data is averaged, so short-lived peaks or dips may not be visible.','pr.allRows':'All {0} loaded data rows are printed in this report.',
+ 'pr.chart':'Chart'
+});
+let LANG = 'id';
+try { const s = localStorage.getItem('malidas.lang'); if (s === 'id' || s === 'en') LANG = s; } catch (e) { /* penyimpanan tidak tersedia */ }
+const t = (k, ...a) => { let s = (I18N[LANG][k] ?? I18N.id[k] ?? k); a.forEach((v,i) => { s = s.split('{'+i+'}').join(v); }); return s; };
+
+/* Pesan teks dari server (bahasa Inggris) -> bahasa terpilih */
+const STATE_CODE = {IDLE:0,CONDITIONING:1,HOLDING:2,EXHAUST:3,DRYING:4,AIR_BREAK:5,COMPLETE:6,STOPPED:7,ALARM:8};
+const stName = n => (STATE_CODE[n] !== undefined ? t('state.'+STATE_CODE[n]) : n);
+const MSG_RULES = [
+  [/^(Simulation|Cycle) (start|stop|reset) accepted$/, m => (m[1]==='Simulation' ? 'Simulasi' : 'Siklus') + ': perintah ' + {start:'mulai',stop:'hentikan',reset:'atur ulang'}[m[2]] + ' diterima'],
+  [/^Alarm acknowledge accepted$/, () => 'Pengakuan alarm diterima'],
+  [/^(START|STOP|RESET) rejected in state ([A-Z_]+)(; stop the cycle first)?$/, m => 'Perintah ' + t('cmdname.'+m[1]) + ' ditolak pada status ' + stName(m[2]) + (m[3] ? '; hentikan siklus terlebih dahulu' : '')],
+  [/^No valid process data; command rejected$/, () => 'Data proses tidak valid; perintah ditolak'],
+  [/^Target mismatch: this backend controls '(.+)'$/, m => "Target tidak cocok: server ini mengendalikan '" + m[1] + "'"],
+  [/^Duplicate requestId$/, () => 'requestId duplikat'],
+  [/^Another command is in progress$/, () => 'Perintah lain sedang diproses'],
+  [/^Command not delivered: (.+)$/, m => 'Perintah tidak terkirim: ' + m[1]],
+  [/^Unknown action: (.+)$/, m => 'Aksi tidak dikenal: ' + m[1]],
+  [/^Invalid message$/, () => 'Pesan tidak valid'],
+  [/^Unknown message type: (.+)$/, m => 'Tipe pesan tidak dikenal: ' + m[1]],
+  [/^requestId is required.*$/, () => 'requestId wajib diisi (teks, maksimal 64 karakter)'],
+  [/^hours must be .*$/, () => 'Jumlah jam harus lebih dari 0 dan maksimal 744'],
+  [/^Historian error HTTP (\d+)$/, m => 'Kesalahan historian HTTP ' + m[1]],
+  [/^Historian unreachable: (.+)$/, m => 'Historian tidak dapat dihubungi: ' + m[1]],
+];
+MSG_RULES.push(
+  [/^Recipe saved$/, () => 'Resep tersimpan'],
+  [/^PID parameters saved$/, () => 'Parameter PID tersimpan'],
+  [/^(Recipe|PID parameters) not saved: cycle is running \(state ([A-Z_]+)\)$/, m => (m[1]==='Recipe' ? 'Resep' : 'Parameter PID') + ' tidak disimpan: siklus sedang berjalan (status ' + stName(m[2]) + ')'],
+  [/^Invalid value for (\w+): must be between (\S+) and (\S+)$/, m => 'Nilai ' + t('f.'+m[1]) + ' tidak valid: harus antara ' + m[2] + ' dan ' + m[3]],
+  [/^Invalid value for (\w+): must be a whole number$/, m => 'Nilai ' + t('f.'+m[1]) + ' tidak valid: harus bilangan bulat'],
+  [/^Invalid value for (\w+): not a number$/, m => 'Nilai ' + t('f.'+m[1]) + ' tidak valid: bukan angka'],
+  [/^Missing field: (\w+)$/, m => 'Kolom wajib tidak ada: ' + (I18N.id['f.'+m[1]] || m[1])],
+  [/^Write verification failed.*$/, () => 'Verifikasi penulisan gagal: perangkat mengembalikan nilai yang berbeda'],
+  [/^Read failed: (.+)$/, m => 'Gagal membaca dari perangkat: ' + m[1]],
+  [/^Write failed: (.+)$/, m => 'Gagal menulis ke perangkat: ' + m[1]],
+  [/^No valid process data; request rejected$/, () => 'Data proses tidak valid; permintaan ditolak'],
+  [/^Historian is not enabled$/, () => 'Historian belum diaktifkan di server'],
+  [/^InfluxDB OK: bucket is readable$/, () => 'InfluxDB normal: bucket dapat dibaca'],
+  [/^InfluxDB health check failed \(HTTP (\d+)\)$/, m => 'Pemeriksaan kesehatan InfluxDB gagal (HTTP ' + m[1] + ')'],
+  [/^InfluxDB token rejected \(HTTP (\d+)\)$/, m => 'Token InfluxDB ditolak (HTTP ' + m[1] + ')'],
+  [/^InfluxDB bucket or organization not found \(HTTP (\d+)\)$/, m => 'Bucket atau organisasi InfluxDB tidak ditemukan (HTTP ' + m[1] + ')'],
+  [/^InfluxDB query failed \(HTTP (\d+)\)$/, m => 'Query InfluxDB gagal (HTTP ' + m[1] + ')'],
+  [/^InfluxDB unreachable: (.+)$/, m => 'InfluxDB tidak dapat dihubungi: ' + m[1]],
+);
+MSG_RULES.push(
+  [/^Recording started$/, () => 'Perekaman dimulai'],
+  [/^Recording stopped$/, () => 'Perekaman dihentikan'],
+  [/^Recording interval set to (\d+) s$/, m => 'Interval rekam diatur ke ' + m[1] + ' detik'],
+  [/^Invalid value for active: not a boolean$/, () => 'Nilai active tidak valid: harus benar atau salah'],
+  [/^Invalid value for interval_s: must be one of (.+)$/, m => 'Interval tidak valid: pilih salah satu dari ' + m[1]],
+  [/^Missing field: active or interval_s$/, () => 'Kolom wajib tidak ada: active atau interval_s'],
+  [/^Invalid time range: start must be before end$/, () => 'Rentang waktu tidak valid: waktu awal harus sebelum waktu akhir'],
+  [/^Invalid time range$/, () => 'Rentang waktu tidak valid'],
+);
+function tr(msg){
+  if (LANG !== 'id' || !msg) return msg || '';
+  for (const [re, fn] of MSG_RULES){ const m = String(msg).match(re); if (m) return fn(m); }
+  return msg;
+}
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  $$('[data-i]').forEach(el => { el.innerHTML = t(el.dataset.i); });
+  $$('[data-i-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.iAria)));
+  $$('[data-i-title]').forEach(el => el.setAttribute('title', t(el.dataset.iTitle)));
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  route(); sched();
+}
+function setLang(l){ LANG = l; try { localStorage.setItem('malidas.lang', l); } catch (e) { /* abaikan */ } applyLang(); }
+
+/* ---------- [3] STATE TUNGGAL & FORMAT ---------- */
+const S = {
+  conn:{ ws:'down', last:0, count:0, url:'' },
+  tel:{}, cycle:{}, valves:{}, alarms:[], trend:[], prev:null, pending:null,
+  hist:{ rows:[], pending:null, hours:24, abs:false, from:null, to:null, status:null, info:null, page:1, pageSize:0, windowS:null, trunc:false, dFrom:null, dTo:null },
+  tv:{ mode:'live', hours:1, abs:false, from:null, to:null, dFrom:null, dTo:null, pts:[], pending:null, status:null, windowS:null, fallback:false, at:0 },
+  diag:null, diagAt:0, ixMsg:null
+};
+const nf = (v,d) => (v==null||isNaN(v)) ? '—' : Number(v).toFixed(d);
+const FMT = {
+  raw  : v => v==null||v==='' ? '—' : v,
+  t1   : v => nf(v,1), p2: v => nf(v,2),
+  mmss : v => { if(v==null) return '—'; v=Math.floor(v); return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0'); },
+  onoff: v => v==null ? '—' : t(v ? 'on' : 'off'),
+  door : v => v==null ? '—' : t(v ? 'open' : 'closed'),
+  alarm: v => v==null ? '—' : t(v ? 'alarm' : 'normal'),
+  q    : v => v ? t('q.'+v) : '—',
+  state: v => v==null ? '—' : t('state.'+v)
+};
+const wib = ts => new Date(ts).toLocaleString(LANG==='id' ? 'id-ID' : 'en-GB',{timeZone:'Asia/Jakarta',hour12:false}).replace(/\./g,':');
+function toast(msg, kind=''){
+  const d = document.createElement('div'); d.textContent = msg; if(kind) d.className = kind;
+  $('#toast').append(d); setTimeout(()=>d.remove(), 5000);
+}
+const sess = Date.now().toString(36).slice(-4).toUpperCase();
+let cmdN = 0, histN = 0;
+
+/* ---------- [4] WEBSOCKET ---------- */
+let ws, retry = 0;
+function connect(){
+  if(DEMO){ Sim.init(); return; }
+  const url = (location.protocol==='https:' ? 'wss://' : 'ws://') + CFG.host + CFG.wsPath;
+  S.conn.url = url;
+  ws = new WebSocket(url);
+  ws.onopen    = () => { S.conn.ws='open'; retry=0; route(); sched(); };
+  ws.onmessage = e => { try{ onMsg(JSON.parse(e.data)); }catch(err){ console.warn('Pesan tidak valid', err); } };
+  ws.onclose   = () => { S.conn.ws='down'; S.pending=null; S.hist.pending=null; sched(); setTimeout(connect, Math.min(1000*2**retry++, 10000)); };
+  ws.onerror   = () => ws.close();
+}
+function send(o){
+  if(DEMO){ Sim.handle(o); return true; }
+  if(ws && ws.readyState===1){ ws.send(JSON.stringify(o)); return true; }
+  toast(t('toast.offline'),'bad'); return false;
+}
+
+/* ---------- [5] PESAN MASUK ---------- */
+function onMsg(m){
+  S.conn.count++;
+  switch(m.type){
+    case 'telemetry':        applyTelemetry(m); break;
+    case 'command_ack':      onAck(m); break;
+    case 'history_response': onHistoryMsg(m); break;
+    case 'recording_response': onRecResponse(m); break;
+    case 'recipe_response':  onCfgResponse('recipe', m); break;
+    case 'pid_response':     onCfgResponse('pid', m); break;
+    case 'influx_check_response': onInfluxCheck(m); break;
+    case 'diagnostics':      S.diag = m.data; S.diagAt = Date.now(); break;
+    case 'error':            toast(t('toast.server', tr(m.message || 'error')), 'bad'); break;
+  }
+  sched();
+}
+function applyTelemetry(m){
+  S.conn.last = Date.now();
+  const d = m.data;
+  S.tel.quality = m.quality; S.tel.ts = m.timestamp;
+  trackEvents(m);
+  if(!d || m.quality==='BAD') return;
+  Object.assign(S.tel, {
+    temp:d.temperature, sp:d.setpoint, pressure:d.pressure, jacket:d.jacket_temperature, pid:d.pid_output,
+    state:d.cycle_state, heater:d.heater, alarm:d.alarm, pump:!!(d.valves && d.valves.VP1),
+    tc:d.thermocouples, jp:d.jacket_pressure, asp:d.air_seal_pressure, door:d.door_open,
+    substep:d.substep, pulse:d.repetition, pulses:d.repetition_max
+  });
+  S.cycle = { name:d.state_name, code:d.cycle_state, subElapsed:d.phase_elapsed, cycElapsed:d.cycle_elapsed };
+  S.valves = d.valves || {};
+  if(m.quality==='GOOD'){
+    S.trend.push({ t:Date.parse(m.timestamp)||Date.now(), temp:d.temperature, sp:d.setpoint, pressure:d.pressure,
+      jacket:d.jacket_temperature, pid:d.pid_output, code:d.cycle_state, state:d.state_name,
+      ce:d.cycle_elapsed, pe:d.phase_elapsed, heater:d.heater, alarm:d.alarm });
+    if(S.trend.length > CFG.trendMax) S.trend.shift();
+  }
+}
+
+/* Kejadian disimpan sebagai kode + parameter, diterjemahkan saat ditampilkan (bahasa bisa diganti kapan saja) */
+function addEvent(cat, code, p){
+  S.alarms.unshift({ ts:new Date().toISOString(), cat, code, p:p||[] });
+  if(S.alarms.length > 200) S.alarms.length = 200;
+}
+function trackEvents(m){
+  const d = m.data, p = S.prev;
+  const now = { q:m.quality, alarm: d ? d.alarm : (p && p.alarm), st: d ? d.state_name : (p && p.st) };
+  if(!p) addEvent('SISTEM', now.st ? 'TELEMETRY_START2' : 'TELEMETRY_START', now.st ? [now.st] : []);
+  else{
+    if(now.q !== p.q) addEvent('DATA','QUALITY',[now.q + '|' + p.q]);
+    if(d && p.st !== undefined && now.st !== p.st) addEvent('STATE','STATE',[p.st, now.st]);
+    if(d && p.alarm !== undefined && now.alarm !== p.alarm) addEvent('ALARM', now.alarm ? 'ALARM_ON' : 'ALARM_OFF');
+  }
+  S.prev = now;
+}
+function eventText(e){
+  if(e.code === 'QUALITY'){ const [n,o] = e.p[0].split('|'); return t('ev.QUALITY', t('q.'+o), t('q.'+n)); }
+  if(e.code === 'STATE')   return t('ev.STATE', stName(e.p[0]), stName(e.p[1]));
+  if(e.code === 'TELEMETRY_START2') return t('ev.TELEMETRY_START2', stName(e.p[0]));
+  if(e.code === 'CMD_OK' || e.code === 'CMD_REJECTED') return e.p[0] + ' · ' + tr(e.p[1]);
+  if(e.code === 'CFG_SAVED') return t('ev.CFG_SAVED_' + e.p[0]);
+  if(e.code === 'REC') return tr(e.p[0]);
+  return t('ev.' + e.code);
+}
+
+/* ---------- [6] PERINTAH ---------- */
+function link(){
+  if(DEMO) return 'demo';
+  if(S.conn.ws !== 'open') return 'offline';
+  if(!S.conn.last) return 'waiting';
+  if(Date.now() - S.conn.last > CFG.staleMs) return 'stale';
+  if(S.tel.quality === 'BAD') return 'bad';
+  if(S.tel.quality === 'UNCERTAIN') return 'uncertain';
+  return 'live';
+}
+const canCmd = () => ['live','demo'].includes(link());
+function allowed(action){
+  if(!canCmd() || S.pending) return false;
+  const c = S.tel.state;
+  if(action === 'ACK')   return S.tel.alarm === true;
+  if(c == null) return false;
+  if(action === 'START') return STARTABLE.includes(c);
+  if(action === 'STOP')  return RUNNING.includes(c);
+  if(action === 'RESET') return RESETTABLE.includes(c);
+  return false;
+}
+function sendCommand(action){
+  if(!allowed(action)){ toast(t('toast.notAllowed', t('cmdname.'+action)),'bad'); return; }
+  const id = 'CMD-' + sess + '-' + String(++cmdN).padStart(4,'0');
+  S.pending = { id, action, t:Date.now() };
+  if(!send({ type:'command', requestId:id, action, target:CFG.target })) S.pending = null;
+  sched();
+}
+function onAck(m){
+  if(S.pending && S.pending.id === m.requestId) S.pending = null;
+  const text = tr(m.message || '');
+  toast(m.success ? text : t('toast.rejected', text), m.success ? '' : 'bad');
+  addEvent('COMMAND', m.success ? 'CMD_OK' : 'CMD_REJECTED', [m.requestId || '', m.message || '']);
+}
+
+/* ---------- [7] RENDER ---------- */
+let pendingRender = false;
+function sched(){ if(!pendingRender){ pendingRender = true; requestAnimationFrame(()=>{ pendingRender=false; render(); }); } }
+
+function render(){
+  $$('[data-k]').forEach(el=>{
+    const [g,k] = el.dataset.k.split('.');
+    const v = S[g]?.[k];
+    el.textContent = FMT[el.dataset.f || 'raw'](v);
+    if(el.classList.contains('badge')) el.dataset.s = v ?? '';
+  });
+  renderChips(); renderOverview(); renderValves(); renderPhases(); renderAlarms(); renderDiag(); renderHistory(); renderCfg(); renderRec(); renderTrend();
+  $$('[data-cmd]').forEach(b => b.disabled = !allowed(b.dataset.cmd));
+}
+
+function renderChips(){
+  const l = link(), q = S.tel.quality;
+  $('#chipLink').textContent = '● ' + t('link.'+l); $('#chipLink').className = 'chip ' + l;
+  $('#chipData').textContent = t('chip.data', l==='offline' || !q ? '—' : t('q.'+q));
+  $('#chipMode').textContent = t(DEMO ? 'chip.mode.demo' : 'chip.mode.live');
+  let msg = l==='live' ? '' : t('banner.'+l, Math.round(CFG.staleMs/1000)), cls = l;
+  const X = S.diag && S.diag.influx;
+  if(l==='live' && X && X.enabled && !X.recording && RUNNING.includes(S.tel.state)){ msg = t('banner.recOff'); cls = 'stale'; }
+  $('#banner').textContent = msg; $('#banner').className = msg ? 'show ' + cls : '';
+}
+
+/* --- Overview --- */
+const VALVE_LAYOUT = {            // id: [x simbol, y simbol, posisi label]  (viewBox 820x356)
+  BV3:[100,52,'t'], BV1:[100,94,'t'], BV2:[100,136,'t'], BV7:[120,178,'t'],
+  BV4:[300,230,'r'], BV5:[190,262,'b'], BV6:[400,310,'l'], BV10:[435,292,'b'],
+  BV12:[480,262,'t'], BV8:[558,318,'b']
+};
+const CHIP_OFFSET = { t:[0,-20], b:[0,22], l:[-46,0], r:[46,0] };
+function buildMimic(){
+  const pipe = d => `<path class="pipe" d="${d}"/>`;
+  let s = '';
+  s += pipe('M36,52H200') + pipe('M36,94H200') + pipe('M36,136H200') + pipe('M200,178H70V262H520');
+  s += pipe('M300,194V262') + pipe('M400,262V332') + pipe('M400,292H470') + pipe('M585,286V318H530');
+  s += `<rect class="jk" x="176" y="8" width="468" height="204" rx="14"/><text class="jl" x="194" y="26" data-i="svg.jacket"></text>`;
+  s += `<rect class="ch" x="200" y="36" width="420" height="158" rx="10"/><text class="ct" x="410" y="55" data-i="svg.chamber"></text>`;
+  s += `<text class="big" x="410" y="108"><tspan id="d-temp">—</tspan><tspan class="u" dx="6">°C</tspan></text>`;
+  s += `<text class="mid" x="410" y="134"><tspan id="d-bar">—</tspan> bar(a)</text>`;
+  s += `<rect class="pill" id="d-pillbg" x="330" y="148" width="160" height="24" rx="12"/><text class="pt" id="d-state" x="410" y="164">—</text>`;
+  s += `<line class="door" x1="662" y1="28" x2="662" y2="192"/>`;
+  s += `<g id="v-DOOR" class="vg"><rect class="vchip" x="684" y="94" width="100" height="44" rx="8"/><text class="vt" x="734" y="112" data-i="svg.door"></text><text class="dv" id="d-door" x="734" y="129">—</text></g>`;
+  Object.entries(VALVE_LAYOUT).forEach(([id,[x,y,pos]])=>{
+    const [ox,oy] = CHIP_OFFSET[pos], cx = x+ox, cy = y+oy;
+    s += `<g class="vg" id="v-${id}"><g transform="translate(${x},${y})"><polygon class="vb" points="-9,-8 0,0 -9,8"/><polygon class="vb" points="9,-8 0,0 9,8"/></g>`
+       + `<rect class="vchip" x="${cx-24}" y="${cy-9}" width="48" height="18" rx="9"/><text class="vt" x="${cx}" y="${cy+4}">${id}</text></g>`;
+  });
+  s += `<g class="vg" id="v-VP1"><rect class="pump" x="520" y="238" width="130" height="48" rx="8"/><text class="vt" x="585" y="267" data-i="svg.pump" style="font-size:13px"></text></g>`;
+  $('#mimic').innerHTML = s;
+  $('#tcs').innerHTML = [1,2,3,4,5,6].map(i=>`<div class="tc"><span>TC${i}</span><b id="m-tc${i}">—</b></div>`).join('');
+}
+function renderOverview(){
+  const T = S.tel, set = (id,v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  const bar = T.pressure;
+  set('k-psia', nf(bar==null ? null : bar*PSI_PER_BAR, 1));
+  set('k-bar', bar==null ? '\u00a0' : t('ov.barA', nf(bar,2)));
+  set('k-temp', nf(T.temp,1));
+  const dv = (T.temp!=null && T.sp!=null) ? T.temp - T.sp : null;
+  set('k-delta', dv==null ? '\u00a0' : t('ov.delta', (dv>=0?'+':'−') + Math.abs(dv).toFixed(1)));
+  set('k-jkt', nf(T.jacket,1));
+  set('k-jp', T.jp==null ? '\u00a0' : t('ov.jacketSub', nf(T.jp,2)));
+  set('k-sp', T.sp==null ? '—' : String(Math.round(T.sp*10)/10));
+  set('k-times', S.cycle.code==null ? '\u00a0' : t('ov.times', FMT.mmss(S.cycle.subElapsed), FMT.mmss(S.cycle.cycElapsed)));
+  // diagram
+  set('d-temp', nf(T.temp,1)); set('d-bar', nf(bar,2));
+  set('d-state', S.cycle.code==null ? '—' : t('state.'+S.cycle.code));
+  const c = S.cycle.code, pb = $('#d-pillbg');
+  if(pb) pb.setAttribute('class', 'pill' + (RUNNING.includes(c) ? ' run' : c===6 ? ' done' : (c===7||c===8) ? ' stop' : ''));
+  set('d-door', T.door==null ? '—' : t(T.door ? 'open' : 'closed'));
+  const doorG = $('#v-DOOR'); if(doorG) doorG.classList.toggle('on', T.door===true);
+  CFG.valves.forEach(id=>{ const g = $('#v-'+id); if(g) g.classList.toggle('on', S.valves[id]===true); });
+  // termokopel
+  const tc = T.tc;
+  for(let i=0;i<6;i++) set('m-tc'+(i+1), nf(tc && tc[i], 1));
+  if(tc && tc.length === 6 && tc.every(v => typeof v === 'number')){
+    set('tc-avg', (tc.reduce((a,b)=>a+b,0)/6).toFixed(1) + ' °C'); set('tc-spread', (Math.max(...tc)-Math.min(...tc)).toFixed(1) + ' °C');
+  } else { set('tc-avg','—'); set('tc-spread','—'); }
+  // tekanan kg/cm2
+  set('o-pc', nf(bar==null ? null : (bar-ATM_BAR)*KGCM2_PER_BAR, 2)); set('o-pj', nf(T.jp,2)); set('o-pa', nf(T.asp,2));
+  if(T.ts){
+    const d = new Date(T.ts), loc = LANG==='id' ? 'id-ID' : 'en-GB', tz = {timeZone:'Asia/Jakarta'};
+    set('o-clock', d.toLocaleDateString(loc,{...tz,day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\./g,'/') + ' ' + d.toLocaleTimeString(loc,{...tz,hour12:false}).replace(/\./g,':'));
+  }
+  // tahap proses: 1 -> evakuasi udara, 2 -> penahanan, 3/4/5 -> pengeringan
+  const stages = [['ph.evac',[1]],['ph.hold',[2]],['ph.dry',[3,4,5]]];
+  $('#phases').innerHTML = stages.map(([key,codes],i)=>{
+    const max = Math.max(...codes);
+    let cls = 'pending';
+    if(c===6 || (c>=1 && c<=5 && c>max)) cls = 'done'; else if(codes.includes(c)) cls = 'active';
+    const extra = (cls==='active' && i===2 && c!==4) ? ' · ' + t('state.'+c) : '';
+    return `<div class="ph ${cls}" title="${esc(t(key))}"><span class="n">${i+1}</span><div style="min-width:0"><b>${esc(t(key))}</b><small>${esc(t('ph.'+cls) + extra)}</small></div></div>`;
+  }).join('');
+}
+
+/* --- Matriks urutan katup: rencana (langkah x katup) dibandingkan dengan status aktual --- */
+const STEP_CODES = [1,2,3,4,5,6,7];                 // 1 vakum, 2 uap, 3 pemanasan, 4 penahanan, 5 buang uap, 6 pengeringan, 7 lepas udara
+const VALVE_PLAN = {                                 // kode langkah -> katup yang SEHARUSNYA terbuka (sesuaikan dengan mesin)
+  1:['BV4','BV5','BV6','BV8','VP1'], 2:['BV1','BV2'], 3:['BV1','BV2'], 4:['BV1'], 5:['BV10','BV12'], 6:['BV4','BV5','BV6','BV8','VP1'], 7:['BV3']
+};
+function buildValveTable(){
+  $('#mxHead').innerHTML = `<tr><th class="vn" data-i="va.valve"></th>` + STEP_CODES.map(c =>
+    `<th class="stp" data-step="${c}"><span class="n">${c}</span><span data-stepname="${c}"></span><small data-steppulse="${c}">&nbsp;</small></th>`).join('') + `<th class="act" data-i="va.actual"></th></tr>`;
+  $('#mxBody').innerHTML = CFG.valves.map(v => `<tr data-v="${v}"><th class="vn">${v}<small data-vname="${v}"></small></th>` +
+    STEP_CODES.map(c => `<td data-step="${c}" data-plan="${VALVE_PLAN[c].includes(v) ? 1 : 0}"></td>`).join('') + `<td class="act"></td></tr>`).join('');
+}
+function renderValves(){
+  const sub = S.tel.substep, st = S.tel.state, cyc = S.cycle.code;
+  const run = RUNNING.includes(st) && sub > 0, activeCode = run ? sub : 0;
+  const isDone = c => cyc === 6 || (run && c < activeCode);
+  $$('#mxHead th.stp').forEach(th => {
+    const c = +th.dataset.step;
+    th.className = 'stp' + (c === activeCode ? ' active' : isDone(c) ? ' done' : '');
+    th.querySelector('[data-stepname]').textContent = t('step.' + c);
+    th.querySelector('[data-steppulse]').textContent = (c === activeCode && (c === 1 || c === 2) && S.tel.pulses) ? t('va.pulse', S.tel.pulse, S.tel.pulses) : '\u00a0';
+  });
+  const diffs = [];
+  $$('#mxBody tr').forEach(tr => {
+    const v = tr.dataset.v, actual = S.valves[v];
+    tr.querySelectorAll('td[data-step]').forEach(td => {
+      const c = +td.dataset.step, plan = td.dataset.plan === '1';
+      let cls = plan ? 'pl-open ' : '', txt = plan ? '●' : '';
+      if(c === activeCode){
+        cls += 'active';
+        if(actual != null && actual !== plan){ cls += ' diff'; txt = '⚠'; if(!diffs.includes(v)) diffs.push(v); }
+        else if(plan) cls += ' okact';
+      } else if(isDone(c)) cls += 'done';
+      td.className = cls.trim(); td.textContent = txt;
+    });
+    const a = tr.querySelector('td.act');
+    a.textContent = actual === true ? t('open') : actual === false ? t('closed') : '—';
+    a.className = 'act' + (actual === true ? ' on' : '');
+    tr.querySelector('[data-vname]').textContent = v === 'VP1' ? t('va.vp1') : '';
+  });
+  let html;
+  if(run){
+    const pulse = ((activeCode === 1 || activeCode === 2) && S.tel.pulses) ? ' · ' + t('va.pulse', S.tel.pulse, S.tel.pulses) : '';
+    html = `<span class="st">${esc(t('va.active'))}: ${esc(t('step.' + activeCode) + pulse)}</span>`
+      + (diffs.length ? `<span class="pillst err">${esc(t('va.mismatch', diffs.length, diffs.join(', ')))}</span>` : `<span class="pillst ok">${esc(t('va.match'))}</span>`);
+  } else if(RUNNING.includes(st) && sub == null){
+    html = `<span class="pillst warn">${esc(t('va.noSub'))}</span>`;
+  } else html = `<span class="st" style="color:var(--mute)">${esc(t('va.none'))}</span>`;
+  const sum = $('#mxSum'); if(sum.dataset.h !== html){ sum.dataset.h = html; sum.innerHTML = html; }
+}
+function renderPhases(){
+  const cur = S.cycle.code;
+  $('#stepList').innerHTML = [1,2,3,4,5,6].map(code=>{
+    let cls = '';
+    if(cur === 6) cls = 'done';
+    else if(cur >= 1 && cur <= 5) cls = code < cur ? 'done' : code === cur ? 'active' : '';
+    return `<li class="${cls}"><span>${esc(t('ph.'+code))}</span></li>`;
+  }).join('');
+}
+let alSig = '';
+function renderAlarms(){
+  const sig = LANG + '|' + S.alarms.length + '|' + (S.alarms[0] ? S.alarms[0].ts + S.alarms[0].code : '');
+  if(sig === alSig) return; alSig = sig;
+  $('#alRows').innerHTML = S.alarms.length
+    ? S.alarms.map(e=>`<tr><td class="num">${esc(wib(e.ts))}</td><td>${esc(t('cat.'+e.cat))}</td><td>${esc(e.code)}</td><td>${esc(eventText(e))}</td></tr>`).join('')
+    : `<tr><td colspan="4" class="empty">${esc(t('al.empty'))}</td></tr>`;
+}
+function fmtDur(s){
+  s = Math.max(0, Math.floor(s)); const d = Math.floor(s/86400), hh = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
+  if(d) return d + t('u.d') + ' ' + hh + t('u.h');
+  if(hh) return hh + t('u.h') + ' ' + m + t('u.m');
+  if(m) return m + t('u.m') + ' ' + (s%60) + t('u.s');
+  return s + t('u.s');
+}
+function renderDiag(){
+  const set = (id,v) => { const e = document.getElementById(id); if(e) e.textContent = v; };
+  set('dUrl', DEMO ? t('dg.demoUrl') : S.conn.url);
+  set('dLink', t('link.' + link()));
+  set('dAge', S.conn.last ? t('dg.ago', ((Date.now()-S.conn.last)/1000).toFixed(1)) : '—');
+  set('dCount', S.conn.count); set('dTarget', CFG.target);
+  const D = S.diag, el = S.diagAt ? (Date.now() - S.diagAt)/1000 : 0;
+  const pill = (id, cls, txt) => { const e = $('#'+id); e.className = 'pillst ' + cls; e.textContent = txt; };
+  if(!D){
+    ['g-ver','g-up','g-cl','g-node','g-tgt','m-addr','m-last','m-lat','m-poll','m-err','m-lasterr','x-bucket','x-int','x-ok','x-fail','x-last','x-err'].forEach(id => set(id,'—'));
+    pill('mb-pill','off','—'); pill('ix-pill','off','—');
+  } else {
+    const M = D.modbus, X = D.influx, ago = v => v == null ? t('dg.never') : t('dg.ago', (v + el).toFixed(1));
+    set('g-ver', D.version); set('g-up', fmtDur(D.uptime_s + el)); set('g-cl', D.clients); set('g-node', D.node); set('g-tgt', D.target);
+    pill('mb-pill', M.connected ? 'ok' : 'err', t(M.connected ? 'mb.up' : 'mb.down'));
+    set('m-addr', t('dg.mbAddrFmt', M.host, M.port, M.unit, M.regs)); set('m-last', ago(M.last_ok_ago_s));
+    set('m-lat', M.read_ms == null ? '—' : t('dg.ms', M.read_ms)); set('m-poll', t('dg.ms', M.poll_ms));
+    set('m-err', M.errors); set('m-lasterr', M.last_error || t('dg.none'));
+    pill('ix-pill', {ok:'ok',error:'err',disabled:'off',unknown:'warn',paused:'warn'}[X.status] || 'off', t('ix.' + X.status));
+    set('x-rec', X.enabled ? t(X.recording ? 'dg.recOn' : 'dg.recOff') : '—');
+    set('x-bucket', X.bucket); set('x-int', t('dg.sec', X.interval_s)); set('x-ok', X.writes_ok); set('x-fail', X.writes_failed);
+    set('x-last', X.enabled ? ago(X.last_write_ago_s) : '—'); set('x-err', X.last_error || t('dg.none'));
+  }
+  const im = $('#ix-msg'); im.textContent = S.ixMsg ? tr(S.ixMsg.msg) : ''; im.style.color = S.ixMsg ? (S.ixMsg.ok ? 'var(--ok)' : 'var(--bad)') : '';
+  $('#ixCheck').disabled = !(DEMO || S.conn.ws === 'open') || !!ixPending;
+}
+
+/* ---------- resep & PID: form, validasi, simpan ke register lewat server ---------- */
+const CF_DEF = {
+  recipe:{ get:'recipe_get', save:'recipe_save', form:'#recForm', btn:'#recSave', reload:'#recReload', status:'#recStatus', lock:'#recLock',
+    fields:[['setpoint',60,140,1],['holding_min',1,240,0],['vacuum_s',5,600,0],['steam_s',5,600,0],['drying_min',1,240,0],['air_break_s',5,600,0]] },
+  pid:{ get:'pid_get', save:'pid_save', form:'#pdForm', btn:'#pdSave', reload:'#pdReload', status:'#pdStatus', lock:'#pdLock',
+    fields:[['kp',0,100,2],['ki',0,10,3],['kd',0,100,2]] }
+};
+const CF = { recipe:{dirty:false,pending:null,at:null,saved:false}, pid:{dirty:false,pending:null,at:null,saved:false} };
+let cfgN = 0, ixN = 0, ixPending = null;
+function buildCfgForms(){
+  for(const [kind,d] of Object.entries(CF_DEF)){
+    $(d.form).innerHTML = d.fields.map(([k,min,max]) =>
+      `<label class="f"><span><span data-i="f.${k}"></span> <span class="rng">(${min}–${max})</span></span><input type="text" inputmode="decimal" autocomplete="off" data-cf="${kind}" data-fk="${k}"></label>`).join('');
+  }
+  $$('[data-cf]').forEach(inp => inp.addEventListener('input', () => { CF[inp.dataset.cf].dirty = true; inp.classList.remove('bad'); sched(); }));
+}
+const cfNum = x => { const s = String(x).trim().replace(',','.'); const n = Number(s); return (s==='' || isNaN(n)) ? NaN : n; };
+const cfIn = (kind,k) => $(`[data-cf="${kind}"][data-fk="${k}"]`);
+function cfgRequest(kind){
+  const c = CF[kind]; if(c.pending) return;
+  const id = kind.slice(0,3).toUpperCase() + '-' + sess + '-' + String(++cfgN).padStart(4,'0');
+  c.pending = { id, t:Date.now(), op:'get' };
+  if(!send({ type:CF_DEF[kind].get, requestId:id })) c.pending = null;
+  sched();
+}
+function cfgSave(kind){
+  const c = CF[kind], d = CF_DEF[kind]; if(c.pending) return;
+  const data = {}; let bad = null;
+  d.fields.forEach(([k,min,max,dec]) => {
+    const inp = cfIn(kind,k), v = cfNum(inp.value);
+    const good = !isNaN(v) && v >= min && v <= max && (dec > 0 || Number.isInteger(v));
+    inp.classList.toggle('bad', !good); if(!good && !bad) bad = [k,min,max]; data[k] = v;
+  });
+  if(bad){ toast(t('cfg.invalid', t('f.'+bad[0]), bad[1], bad[2]), 'bad'); return; }
+  const id = kind.slice(0,3).toUpperCase() + '-' + sess + '-' + String(++cfgN).padStart(4,'0');
+  c.pending = { id, t:Date.now(), op:'save' };
+  if(!send({ type:d.save, requestId:id, data })) c.pending = null;
+  sched();
+}
+function cfgFill(kind, vals){
+  CF_DEF[kind].fields.forEach(([k]) => { const inp = cfIn(kind,k); if(!inp) return; if(vals && vals[k] != null) inp.value = String(vals[k]); inp.classList.remove('bad'); });
+}
+function onCfgResponse(kind, m){
+  const c = CF[kind]; if(!c.pending || c.pending.id !== m.requestId) return;
+  const op = c.pending.op; c.pending = null;
+  if(m.success){
+    cfgFill(kind, m.data); c.dirty = false; c.at = Date.now(); c.saved = (op === 'save');
+    if(op === 'save'){ toast(tr(m.message)); addEvent('COMMAND','CFG_SAVED',[kind]); }
+  } else toast(t('toast.rejected', tr(m.message)), 'bad');
+}
+function renderCfg(){
+  const st = S.tel.state, running = st != null && RUNNING.includes(st);
+  const allowed = canCmd() && st != null && !running;
+  for(const [kind,d] of Object.entries(CF_DEF)){
+    const c = CF[kind];
+    $$(`[data-cf="${kind}"]`).forEach(i => { i.disabled = !allowed || !!c.pending; });
+    $(d.btn).disabled = !allowed || !!c.pending || !c.dirty;
+    $(d.reload).disabled = !(DEMO || S.conn.ws === 'open') || !!c.pending;
+    const lock = $(d.lock);
+    if(running){ lock.style.display = 'block'; lock.textContent = t('cfg.running', t('state.'+st)); }
+    else if(!canCmd()){ lock.style.display = 'block'; lock.textContent = t('cfg.offline'); }
+    else lock.style.display = 'none';
+    $(d.status).textContent = c.pending ? t(c.pending.op === 'save' ? 'cfg.saving' : 'cfg.loading')
+      : c.at ? t(c.saved ? 'cfg.savedAt' : 'cfg.loadedAt', new Date(c.at).toLocaleTimeString(LANG==='id' ? 'id-ID' : 'en-GB',{hour12:false}).replace(/\./g,':')) : '';
+  }
+  $$('[data-preset]').forEach(b => { b.disabled = !allowed || !!CF.recipe.pending; });
+}
+function checkInflux(){
+  if(ixPending) return;
+  const id = 'IXC-' + sess + '-' + String(++ixN).padStart(3,'0');
+  ixPending = { id, t:Date.now() }; S.ixMsg = null;
+  if(!send({ type:'influx_check', requestId:id })) ixPending = null;
+  sched();
+}
+function onInfluxCheck(m){
+  if(!ixPending || ixPending.id !== m.requestId) return;
+  ixPending = null; S.ixMsg = { ok:!!m.success, msg:m.message || '' };
+  toast(tr(m.message || ''), m.success ? '' : 'bad');
+}
+
+/* ---------- utilitas waktu (WIB = UTC+7) dan statistik ---------- */
+const WIB_OFF = 7*3600e3;
+const wibInput = ms => new Date(ms + WIB_OFF).toISOString().slice(0,16);                    // nilai untuk <input type=datetime-local>
+function parseWibInput(s){ const m = String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/); return m ? Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5]) - WIB_OFF : NaN; }
+const iso0 = ms => new Date(ms).toISOString().replace(/\.\d+Z$/,'Z');
+const fmtWib = ms => { const s = new Date(ms + WIB_OFF).toISOString(); return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4)+' '+s.slice(11,16); };
+function fmtAxis(ms, span){
+  const s = new Date(ms + WIB_OFF).toISOString();
+  if(span <= 30*60e3) return s.slice(11,19);
+  if(span <= 36*3600e3) return s.slice(11,16);
+  return s.slice(8,10) + '/' + s.slice(5,7) + ' ' + s.slice(11,16);
+}
+function statsOf(arr, key){
+  let n = 0, sum = 0, mn = Infinity, mx = -Infinity;
+  for(const p of arr){ const v = p[key]; if(v == null || isNaN(v)) continue; n++; sum += v; if(v < mn) mn = v; if(v > mx) mx = v; }
+  return n ? { min:mn, max:mx, avg:sum/n, n } : null;
+}
+const f1 = v => v == null ? '—' : Number(v).toFixed(1), f2 = v => v == null ? '—' : Number(v).toFixed(2);
+
+/* ---------- [8] TREN: skala waktu, grafik SVG (layar dan cetak) ---------- */
+const TV = { geom:null, sig:'' };
+function chartSVG(pts, o){
+  const print = o.theme === 'print', W = o.w, H = o.h, L = print ? 70 : 50, R = print ? 70 : 50, T = print ? 40 : 18, B = print ? 44 : 30, FS = print ? 17 : 11;
+  const c = print ? {grid:'#d5dbe0', txt:'#3a4a55', temp:'#d9534f', sp:'#b8860b', press:'#2a6fb0', bg:'#ffffff'}
+                  : {grid:'#1f3b53', txt:'#8fa9bd', temp:'#f08a74', sp:'#e8d57a', press:'#7ab4f5', bg:'none'};
+  const t0 = o.from, t1 = Math.max(o.to, o.from + 1000), span = t1 - t0;
+  const x = tt => L + (W-L-R) * (tt-t0) / span;
+  const y1 = v => T + (H-T-B) * (1 - v/160), y2 = v => T + (H-T-B) * (1 - v/4);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="Segoe UI, Arial, sans-serif" font-size="${FS}">`;
+  if(print) s += `<rect width="${W}" height="${H}" fill="${c.bg}"/>`;
+  for(let i = 0; i <= 4; i++){
+    const yy = y1(i*40).toFixed(1);
+    s += `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${c.grid}"/>`
+       + `<text x="${L-7}" y="${(+yy+FS/3).toFixed(1)}" fill="${c.txt}" text-anchor="end">${i*40}</text>`
+       + `<text x="${W-R+7}" y="${(+yy+FS/3).toFixed(1)}" fill="${c.txt}">${i.toFixed(1)}</text>`;
+  }
+  s += `<text x="${L-7}" y="${FS+2}" fill="${c.txt}" text-anchor="end">°C</text><text x="${W-R+7}" y="${FS+2}" fill="${c.txt}">bar</text>`;
+  for(let i = 0; i <= 5; i++){
+    const tt = t0 + span*i/5, xx = x(tt).toFixed(1);
+    s += `<line x1="${xx}" x2="${xx}" y1="${T}" y2="${H-B}" stroke="${c.grid}" stroke-dasharray="2 4"/>`
+       + `<text x="${xx}" y="${H-(print?14:10)}" fill="${c.txt}" text-anchor="${i===0?'start':i===5?'end':'middle'}">${fmtAxis(tt, span)}</text>`;
+  }
+  let gap = 8000;
+  if(pts.length > 3){ const d = []; for(let i = 1; i < Math.min(pts.length, 200); i++) d.push(pts[i].t - pts[i-1].t); d.sort((a,b)=>a-b); gap = Math.max(8000, d[d.length>>1] * 4); }
+  const path = (key, fy) => { let d = '', prev = null;
+    for(const p of pts){ const v = p[key]; if(v == null || isNaN(v)){ prev = null; continue; }
+      const X = x(p.t).toFixed(1), Y = fy(v).toFixed(1);
+      d += (prev === null || p.t - prev > gap) ? `M${X},${Y}` : `L${X},${Y}`; prev = p.t; }
+    return d; };
+  if(pts.length){
+    s += `<path d="${path('sp',y1)}" fill="none" stroke="${c.sp}" stroke-width="${print?2.4:1.6}"/><path d="${path('pressure',y2)}" fill="none" stroke="${c.press}" stroke-width="${print?2.4:1.6}"/><path d="${path('temp',y1)}" fill="none" stroke="${c.temp}" stroke-width="${print?2.6:1.8}"/>`;
+  } else s += `<text x="${W/2}" y="${H/2}" fill="${c.txt}" text-anchor="middle" font-size="13">${esc(t('tr.noData'))}</text>`;
+  s += '</svg>';
+  if(o.store) TV.geom = { W, H, L, R, t0, t1, pts };
+  return s;
+}
+
+function trendView(){
+  const tv = S.tv;
+  if(tv.mode === 'live'){
+    const pts = S.trend, last = pts.length ? pts[pts.length-1].t : Date.now(), first = pts.length ? pts[0].t : last - 60e3;
+    return { pts, from:first, to:Math.max(last, first + 1000), source:'live' };
+  }
+  return { pts:tv.pts, from:tv.dFrom || Date.now() - 3600e3, to:tv.dTo || Date.now(), source: tv.fallback ? 'live' : 'influx' };
+}
+function setTrendRange(key){
+  const tv = S.tv;
+  if(key === 'live'){ tv.mode = 'live'; tv.abs = false; tv.pending = null; tv.fallback = false; tv.status = null; sched(); return; }
+  tv.mode = 'range'; tv.abs = false; tv.hours = +key;
+  const to = Date.now(); $('#trTo').value = wibInput(to); $('#trFrom').value = wibInput(to - tv.hours*3600e3);
+  requestTrend();
+}
+function applyTrendCustom(){
+  const from = parseWibInput($('#trFrom').value), to = parseWibInput($('#trTo').value);
+  if(isNaN(from) || isNaN(to) || from >= to){ toast(t('rng.invalid'), 'bad'); return; }
+  if(to - from > 744*3600e3){ toast(t('rng.tooWide'), 'bad'); return; }
+  const tv = S.tv; tv.mode = 'range'; tv.abs = true; tv.from = from; tv.to = to;
+  requestTrend();
+}
+function requestTrend(){
+  const tv = S.tv, id = 'TRD-' + sess + '-' + String(++histN).padStart(4,'0');
+  tv.pending = { id, t:Date.now() }; tv.status = 'loading'; tv.fallback = false;
+  const q = tv.abs ? { from:iso0(tv.from), to:iso0(tv.to) } : { hours:tv.hours };
+  if(!tv.abs){ tv.dTo = Date.now(); tv.dFrom = tv.dTo - tv.hours*3600e3; } else { tv.dFrom = tv.from; tv.dTo = tv.to; }
+  if(!send({ type:'history_request', requestId:id, ...q, limit:CFG.historyLimit, max_points:CFG.trendPoints })){ tv.pending = null; tv.status = 'fail'; }
+  sched();
+}
+function onTrendResponse(m){
+  const tv = S.tv; tv.pending = null; tv.at = Date.now();
+  if(m.success){
+    tv.pts = (m.records || []).map(r => ({ t:Date.parse(r.timestamp), temp:r.temperature, sp:r.setpoint, pressure:r.pressure, jacket:r.jacket_temperature }));
+    tv.windowS = m.window_s || null; tv.status = 'ok'; tv.fallback = false;
+    if(m.from) tv.dFrom = Date.parse(m.from); if(m.to) tv.dTo = Date.parse(m.to);
+  } else if(/not enabled/i.test(m.message || '')){
+    tv.fallback = true; tv.status = 'ok'; tv.windowS = null;
+    tv.pts = S.trend.filter(p => p.t >= tv.dFrom && p.t <= tv.dTo);
+  } else { tv.pts = []; tv.status = 'fail'; tv.failMsg = tr(m.message || '?'); }
+}
+function gfUrl(h, embed){
+  return GF.base + '/d/' + GF.uid + '/' + GF.slug + '?orgId=1&theme=dark&refresh=5s&from=now-' + h + 'h&to=now' + (embed ? '&kiosk' : '');
+}
+function gfLoad(force){
+  const fr = $('#gfFrame'); if(!fr) return;
+  $$('#gfRanges button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.gf === GF.hours)));
+  $('#gfOpen').href = gfUrl(GF.hours, false);
+  const u = gfUrl(GF.hours, true);
+  if(force || GF.loaded !== u){ GF.loaded = u; fr.src = u; }
+}
+function renderTrend(){
+  return;   // tren lama (SVG) diganti Grafana; kode dipertahankan agar mudah dikembalikan
+  if(location.hash.slice(1) !== 'trends') return;
+  const tv = S.tv, v = trendView();
+  $$('#trRanges button').forEach(b => b.setAttribute('aria-pressed', String(tv.mode === 'live' ? b.dataset.trange === 'live' : (!tv.abs && +b.dataset.trange === tv.hours))));
+  $('#trStatus').textContent = tv.status ? t('hi.' + tv.status) : (tv.mode === 'live' ? t('rng.live').toUpperCase() : '—');
+  let info;
+  if(tv.mode === 'live') info = t('tr.infoLive', v.pts.length);
+  else if(tv.status === 'loading') info = t('tr.loading');
+  else if(tv.status === 'fail') info = t('hi.failMsg', tv.failMsg || '?');
+  else info = (tv.fallback ? t('tr.fallback') + ' ' : '') + t('tr.info', v.pts.length, fmtWib(v.from), fmtWib(v.to)) + (tv.windowS ? t('tr.avg', tv.windowS) : '');
+  $('#trInfo').textContent = info;
+  const sig = [tv.mode, v.pts.length, v.pts.length ? v.pts[v.pts.length-1].t : 0, Math.round(v.from/1000), Math.round(v.to/1000), LANG, tv.status].join('|');
+  if(sig !== TV.sig){ TV.sig = sig; $('#trendChart').innerHTML = chartSVG(v.pts, { w:1000, h:360, theme:'screen', from:v.from, to:v.to, store:true }); }
+}
+function trendHover(ev){
+  const g = TV.geom, svg = $('#trendChart svg'), tip = $('#trendTip'), cur = $('#trendCur');
+  if(!g || !svg || !g.pts.length){ tip.style.display = cur.style.display = 'none'; return; }
+  const r = svg.getBoundingClientRect(), xs = (ev.clientX - r.left) * (g.W / r.width);
+  if(xs < g.L || xs > g.W - g.R){ tip.style.display = cur.style.display = 'none'; return; }
+  const tt = g.t0 + (xs - g.L) / (g.W - g.L - g.R) * (g.t1 - g.t0), pts = g.pts;
+  let lo = 0, hi = pts.length - 1;
+  while(hi - lo > 1){ const mid = (lo + hi) >> 1; if(pts[mid].t < tt) lo = mid; else hi = mid; }
+  const p = Math.abs(pts[lo].t - tt) <= Math.abs(pts[hi].t - tt) ? pts[lo] : pts[hi];
+  const px = (g.L + (g.W - g.L - g.R) * (p.t - g.t0) / Math.max(1, g.t1 - g.t0)) * (r.width / g.W);
+  cur.style.left = px + 'px'; cur.style.display = 'block';
+  tip.innerHTML = `<b>${esc(wib(p.t))}</b><br><span style="color:#f08a74">●</span> ${esc(t('tr.temp'))}: ${f1(p.temp)}<br><span style="color:#e8d57a">●</span> ${esc(t('tr.sp'))}: ${f1(p.sp)}<br><span style="color:#7ab4f5">●</span> ${esc(t('tr.press'))}: ${f2(p.pressure)}`;
+  tip.style.display = 'block';
+  tip.style.left = Math.min(px + 14, r.width - tip.offsetWidth - 4) + 'px';
+}
+
+/* ---------- [9] RIWAYAT: rentang waktu, resolusi otomatis, paginasi, perekaman ---------- */
+function histQuery(){ const H = S.hist; return H.abs ? { from:iso0(H.from), to:iso0(H.to) } : { hours:H.hours }; }
+function setHistRange(hours){
+  const H = S.hist; H.abs = false; H.hours = hours;
+  const to = Date.now(); $('#hTo').value = wibInput(to); $('#hFrom').value = wibInput(to - hours*3600e3);
+  requestHistory();
+}
+function applyHistCustom(){
+  const from = parseWibInput($('#hFrom').value), to = parseWibInput($('#hTo').value);
+  if(isNaN(from) || isNaN(to) || from >= to){ toast(t('rng.invalid'), 'bad'); return; }
+  if(to - from > 744*3600e3){ toast(t('rng.tooWide'), 'bad'); return; }
+  const H = S.hist; H.abs = true; H.from = from; H.to = to; requestHistory();
+}
+function requestHistory(){
+  const H = S.hist;
+  const id = 'HIST-' + sess + '-' + String(++histN).padStart(4,'0');
+  H.pending = { id, t:Date.now() }; H.status = 'loading';
+  if(!send({ type:'history_request', requestId:id, ...histQuery(), limit:CFG.historyLimit, max_points:CFG.historyLimit })){ H.pending = null; H.status = 'fail'; }
+  sched();
+}
+function onHistoryMsg(m){
+  if(S.tv.pending && S.tv.pending.id === m.requestId) return onTrendResponse(m);
+  if(S.hist.pending && S.hist.pending.id === m.requestId) return onHistory(m);
+}
+function onHistory(m){
+  const H = S.hist; H.pending = null;
+  if(!m.success){
+    H.rows = []; H.status = 'fail'; H.windowS = null; H.stats = null;
+    H.info = /not enabled/i.test(m.message || '') ? {k:'hi.disabled'} : {k:'hi.failMsg', a:[tr(m.message || '?')]};
+    return;
+  }
+  H.rows = (m.records || []).slice().reverse();                  // terbaru di atas
+  H.status = 'ok'; H.page = 1; H.windowS = m.window_s || null; H.trunc = !!m.truncated;
+  H.dFrom = m.from ? Date.parse(m.from) : null; H.dTo = m.to ? Date.parse(m.to) : null;
+  H.info = {k:'hi.info2', a:[H.rows.length, H.dFrom ? fmtWib(H.dFrom) : '—', H.dTo ? fmtWib(H.dTo) : '—']};
+  const st = statsOf(H.rows, 'temperature'), pr = statsOf(H.rows, 'pressure');
+  H.stats = st ? [f1(st.min), f1(st.max), f1(st.avg), pr ? f2(pr.max) : '—'] : null;
+}
+let hSig = '';
+function renderHistory(){
+  const H = S.hist;
+  $('#hStatus').textContent = H.status ? t('hi.' + H.status) : '—';
+  $('#hInfo').textContent = H.info ? t(H.info.k, ...(H.info.a || [])) + (H.windowS ? t('tr.avg', H.windowS) : '') + (H.trunc ? t('hi.trunc') : '') : '\u00a0';
+  $('#hStats').innerHTML = H.stats ? t('hi.stats', ...H.stats) : '\u00a0';
+  $$('#hRanges button').forEach(b => b.setAttribute('aria-pressed', String(!H.abs && +b.dataset.hrange === H.hours)));
+  const sel = $('#hView');
+  if(!sel.options.length || sel.dataset.lang !== LANG){
+    sel.innerHTML = `<option value="0">${esc(t('hi.continuous'))}</option><option value="10">${esc(t('hi.perpage', 10))}</option>`;
+    sel.value = String(H.pageSize); sel.dataset.lang = LANG;
+  }
+  const size = H.pageSize, total = H.rows.length, pages = size ? Math.max(1, Math.ceil(total / size)) : 1;
+  if(H.page > pages) H.page = pages;
+  const sig = [LANG, total, H.rows[0] ? H.rows[0].timestamp : '', size, H.page].join('|');
+  if(sig !== hSig){
+    hSig = sig;
+    const view = size ? H.rows.slice((H.page-1)*size, H.page*size) : H.rows;
+    const onoff = v => t(v ? 'on' : 'off');
+    $('#hRows').innerHTML = view.map(r => `<tr><td class="num">${esc(wib(r.timestamp))}</td><td class="num">${nf(r.temperature,1)}</td><td class="num">${nf(r.setpoint,1)}</td><td class="num">${nf(r.pressure,2)}</td><td class="num">${nf(r.pid_output,1)}</td><td>${esc(r.cycle_state != null ? t('state.' + r.cycle_state) : stName(r.state_name))}</td><td class="num">${esc(r.cycle_elapsed)}</td><td>${onoff(r.heater)}</td><td>${t(r.alarm ? 'alarm' : 'normal')}</td></tr>`).join('')
+      || `<tr><td colspan="9" class="empty">${esc(t('hi.empty'))}</td></tr>`;
+    $('#hWrap').style.maxHeight = size ? 'none' : '56vh';
+  }
+  const pg = $('#hPager'); pg.style.display = size && total ? 'flex' : 'none';
+  if(size && total){
+    $('#pgInfo').textContent = t('hi.pager', H.page, pages);
+    $('#pgRows').textContent = t('hi.rowsOf', (H.page-1)*size + 1, Math.min(H.page*size, total), total);
+    $('#pgFirst').disabled = $('#pgPrev').disabled = H.page <= 1; $('#pgNext').disabled = $('#pgLast').disabled = H.page >= pages;
+  }
+}
+function exportCsv(){
+  if(!S.hist.rows.length){ toast(t('hi.noExport'),'bad'); return; }
+  const cols = ['timestamp','temperature','setpoint','pressure','jacket_temperature','pid_output','cycle_state','state_name','cycle_elapsed','phase_elapsed','heater','alarm','tc1','tc2','tc3','tc4','tc5','tc6','jacket_pressure','air_seal_pressure','substep','repetition'];
+  const val = (r,c) => /^tc\d$/.test(c) ? (r.thermocouples ? (r.thermocouples[+c.slice(2)-1] ?? '') : '') : (r[c] ?? '');
+  const csv = [cols.join(',')].concat(S.hist.rows.map(r=>cols.map(c=>val(r,c)).join(','))).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download = 'malidas_history.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* ---------- perekaman data: mulai/berhenti dan interval ---------- */
+let recPending = null, recN = 0;
+function recState(){ const X = S.diag && S.diag.influx; return X ? { enabled:!!X.enabled, active:!!X.recording, interval:X.interval_s, intervals:X.intervals || [1,5,10,30,60] } : null; }
+function setRecording(patch){
+  if(recPending) return;
+  if(patch.active === false && RUNNING.includes(S.tel.state) && !confirm(t('rec.confirmStop'))){ sched(); return; }
+  const id = 'REC-' + sess + '-' + String(++recN).padStart(3,'0');
+  recPending = { id, t:Date.now() };
+  if(!send({ type:'recording_set', requestId:id, ...patch })) recPending = null;
+  sched();
+}
+function onRecResponse(m){
+  if(!recPending || recPending.id !== m.requestId) return;
+  recPending = null;
+  toast(m.success ? tr(m.message || '') : t('toast.rejected', tr(m.message || '')), m.success ? '' : 'bad');
+  if(m.success) addEvent('COMMAND', 'REC', [m.message || '']);
+}
+function renderRec(){
+  const R = recState(), chip = $('#chipRec'), canSend = DEMO || S.conn.ws === 'open';
+  if(!R || !R.enabled){ chip.textContent = t('rec.chipNA'); chip.className = 'chip'; }
+  else if(R.active){ chip.textContent = t('rec.chipOn', t('dg.sec', R.interval)); chip.className = 'chip live'; }
+  else { chip.textContent = t('rec.chipOff'); chip.className = 'chip stale'; }
+  const pill = $('#recPill'), btn = $('#recToggle'), sel = $('#recInt'), note = $('#recNote');
+  if(!R || !R.enabled){
+    pill.className = 'pillst off'; pill.textContent = t('rec.na'); btn.textContent = t('rec.start'); btn.disabled = true; sel.disabled = true; note.textContent = t('rec.noHist');
+  } else {
+    pill.className = 'pillst ' + (R.active ? 'ok' : 'warn'); pill.textContent = t(R.active ? 'rec.on' : 'rec.off');
+    btn.textContent = t(R.active ? 'rec.stop' : 'rec.start'); btn.className = 'btn ' + (R.active ? 'danger' : 'primary');
+    btn.disabled = !canSend || !!recPending; sel.disabled = !canSend || !!recPending; note.textContent = R.active ? '' : t('rec.offNote');
+    const sig = LANG + R.intervals.join();
+    if(sel.dataset.sig !== sig){ sel.innerHTML = R.intervals.map(v => `<option value="${v}">${esc(t('dg.sec', v))}</option>`).join(''); sel.dataset.sig = sig; }
+    if(document.activeElement !== sel) sel.value = String(R.interval);
+  }
+}
+
+/* ---------- laporan cetak (Cetak / PDF lewat dialog cetak browser) ---------- */
+function reportHead(titleKey, meta){
+  return `<div class="rp-head"><div><div class="rp-co">${esc(t('pr.company'))}</div><h1>${esc(t(titleKey))}</h1></div><div class="rp-logo">MALIDAS</div></div>`
+    + `<table class="rp-meta">` + meta.map(([k,v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') + `</table>`;
+}
+function statsTable(rows){
+  return `<h2>${esc(t('pr.stats'))}</h2><table class="rp-tbl"><thead><tr><th class="l">${esc(t('pr.param'))}</th><th>${esc(t('pr.min'))}</th><th>${esc(t('pr.max'))}</th><th>${esc(t('pr.avg'))}</th><th>${esc(t('pr.unit'))}</th></tr></thead><tbody>`
+    + rows.map(([name, st, unit, d]) => `<tr><td class="l">${esc(name)}</td><td>${st ? st.min.toFixed(d) : '—'}</td><td>${st ? st.max.toFixed(d) : '—'}</td><td>${st ? st.avg.toFixed(d) : '—'}</td><td>${esc(unit)}</td></tr>`).join('') + `</tbody></table>`;
+}
+const signBlock = () => `<div class="rp-sign"><div>${esc(t('pr.signPrep'))}<br><small>${esc(t('pr.signHint'))}</small></div><div>${esc(t('pr.signCheck'))}<br><small>${esc(t('pr.signHint'))}</small></div></div>`;
+function metaCommon(count, from, to, windowS, source){
+  return [[t('pr.range'), fmtWib(from) + ' – ' + fmtWib(to)],
+          [t('pr.res'), windowS ? t('pr.avgN', windowS) : t('pr.raw')],
+          [t('pr.points'), String(count)], [t('pr.source'), t(source === 'influx' ? 'pr.srcInflux' : 'pr.srcLive')],
+          [t('pr.printed'), wib(Date.now()) + ' WIB']];
+}
+function buildTrendReport(){
+  const v = trendView(), tv = S.tv; if(!v.pts.length) return null;
+  const win = tv.mode === 'live' ? null : tv.windowS;
+  return reportHead('pr.trendTitle', metaCommon(v.pts.length, v.from, v.to, win, v.source))
+    + statsTable([[t('ov.temp'), statsOf(v.pts,'temp'), '°C', 1], [t('ov.jacket'), statsOf(v.pts,'jacket'), '°C', 1], [t('ov.pressure'), statsOf(v.pts,'pressure'), 'bar(a)', 2]])
+    + `<h2>${esc(t('pr.chart'))}</h2><div class="rp-chart">` + chartSVG(v.pts, { w:1000, h:430, theme:'print', from:v.from, to:v.to }) + `</div>`
+    + (win ? `<div class="rp-note">${esc(t('pr.note'))}</div>` : '') + signBlock();
+}
+function buildHistoryReport(){
+  const H = S.hist; if(!H.rows.length) return null;
+  const from = H.dFrom || Date.parse(H.rows[H.rows.length-1].timestamp), to = H.dTo || Date.parse(H.rows[0].timestamp);
+  const onoff = v => t(v ? 'on' : 'off');
+  const th = ['hi.time','hi.temp','hi.sp','hi.press'].map(k => `<th>${esc(t(k))}</th>`).join('') + '<th>PID %</th>' + ['hi.state','hi.cyc','hi.heater'].map(k => `<th>${esc(t(k))}</th>`).join('') + '<th>Alarm</th>';
+  const rows = H.rows.map(r => `<tr><td class="l">${esc(wib(r.timestamp))}</td><td>${nf(r.temperature,1)}</td><td>${nf(r.setpoint,1)}</td><td>${nf(r.pressure,2)}</td><td>${nf(r.pid_output,1)}</td><td class="l">${esc(r.cycle_state != null ? t('state.' + r.cycle_state) : stName(r.state_name))}</td><td>${esc(r.cycle_elapsed)}</td><td class="l">${onoff(r.heater)}</td><td class="l">${t(r.alarm ? 'alarm' : 'normal')}</td></tr>`).join('');
+  return reportHead('pr.histTitle', metaCommon(H.rows.length, from, to, H.windowS, 'influx'))
+    + statsTable([[t('ov.temp'), statsOf(H.rows,'temperature'), '°C', 1], [t('ov.jacket'), statsOf(H.rows,'jacket_temperature'), '°C', 1], [t('ov.pressure'), statsOf(H.rows,'pressure'), 'bar(a)', 2]])
+    + `<h2>${esc(t('nav.history'))}</h2><div class="rp-note">${esc(t('pr.allRows', H.rows.length))}</div>`
+    + `<table class="rp-tbl"><thead><tr>${th}</tr></thead><tbody>${rows}</tbody></table>`
+    + (H.windowS ? `<div class="rp-note">${esc(t('pr.note'))}</div>` : '') + signBlock();
+}
+function printReport(kind){
+  const html = kind === 'trend' ? buildTrendReport() : buildHistoryReport();
+  if(!html){ toast(t('pr.noData'), 'bad'); return; }
+  const v = kind === 'trend' ? trendView() : { from:S.hist.dFrom, to:S.hist.dTo };
+  const prevTitle = document.title;
+  document.title = 'MALIDAS_' + (kind === 'trend' ? 'Tren' : 'Riwayat') + '_' + (v.from ? wibInput(v.from).replace(/[-:T]/g,'').slice(0,12) : 'data');
+  $('#printArea').innerHTML = html;
+  toast(t('pr.hint'));
+  const done = () => { $('#printArea').innerHTML = ''; document.title = prevTitle; window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(() => window.print(), 250);
+}
+
+/* ---------- [10] SIMULATOR DI BROWSER (mode ?demo) ---------- */
+const Sim = {
+  NAMES:['IDLE','CONDITIONING','HOLDING','EXHAUST','DRYING','AIR_BREAK','COMPLETE','STOPPED','ALARM'],
+  code:0, steps:[], i:-1, sub:0, stEl:0, cyc:0, temp:30, pres:1.013, jacket:30, pid:0, phase:'idle', alarm:false,
+  recipe:{sp:127,hold:30,vac:40,steam:40,dry:60,air:40},
+  VMAP:{vac:['BV4','BV5','BV6','BV8','VP1'],steam:['BV1','BV2'],heat:['BV1','BV2'],hold:['BV1'],exh:['BV10','BV12'],dry:['BV4','BV5','BV6','BV8','VP1'],air:['BV3']},
+  init(){ this.seed(); setInterval(()=>this.tick(),1000); this.emit(); },
+  build(){
+    const r=this.recipe, s=[];
+    for(let k=1;k<=4;k++) s.push({ph:'vac',code:1,d:r.vac},{ph:'steam',code:1,d:r.steam});
+    s.push({ph:'heat',code:1,d:null},{ph:'hold',code:2,d:r.hold*60},{ph:'exh',code:3,d:60},{ph:'dry',code:4,d:r.dry*60},{ph:'air',code:5,d:r.air});
+    return s;
+  },
+  pidp:{kp:5,ki:0.08,kd:0}, t0:Date.now(), dn:0,
+  CFGMAP:{setpoint:'sp',holding_min:'hold',vacuum_s:'vac',steam_s:'steam',drying_min:'dry',air_break_s:'air'},
+  CFGLIM:{recipe:{setpoint:[60,140],holding_min:[1,240],vacuum_s:[5,600],steam_s:[5,600],drying_min:[1,240],air_break_s:[5,600]},pid:{kp:[0,100],ki:[0,10],kd:[0,100]}},
+  rec:{active:true,interval:5,log:[]}, recN:0, last:null,
+  PHC:{vac:1,steam:2,heat:3,hold:4,exh:5,dry:6,air:7},
+  seed(){                                            // data historis contoh 24 jam (tiga siklus) agar tren dan laporan dapat dicoba pada mode demo
+    const now=Date.now(), step=30e3, log=[], starts=[-20.5,-9,-3].map(h=>now+h*3600e3);
+    for(let t=now-24*3600e3;t<now-60e3;t+=step){
+      let temp=30,pres=1.013,state=0,sub=0,pulse=0,pid=0,heat=false,ce=0,pe=0;
+      for(const c0 of starts){ const m=(t-c0)/60e3; if(m<0||m>=110) continue; ce=m*60;
+        if(m<8){ state=1; const k=Math.floor(m/2); sub=(m%2)<1?1:2; pulse=k+1; temp=(m%2)<1?60-5*(m%1):60+45*(m%1); pres=(m%2)<1?0.25:1.6; }
+        else if(m<20){ state=1; sub=3; temp=105+(m-8)/12*22; pres=1.6+(m-8)/12*0.85; pid=Math.max(0,100-(m-8)*6); heat=true; pe=(m-8)*60; }
+        else if(m<50){ state=2; sub=4; temp=127+0.4*Math.sin(m); pres=2.45; pid=22; heat=true; pe=(m-20)*60; }
+        else if(m<55){ state=3; sub=5; temp=127-(m-50)/5*57; pres=2.45-(m-50)/5*1.45; pe=(m-50)*60; }
+        else if(m<105){ state=4; sub=6; temp=70-(m-55)/50*10; pres=0.2; pe=(m-55)*60; }
+        else { state=5; sub=7; temp=60-(m-105)/5*20; pres=0.2+(m-105)/5*0.8; pe=(m-105)*60; } }
+      if(!state && t>starts[0]){ /* sisa pendinginan dibiarkan 30 */ }
+      log.push({timestamp:new Date(t).toISOString(),temperature:+temp.toFixed(1),setpoint:127,pressure:+pres.toFixed(2),jacket_temperature:+(state?temp+8:30).toFixed(1),pid_output:+pid.toFixed(1),
+        cycle_state:state,state_name:this.NAMES[state],cycle_elapsed:Math.floor(ce),phase_elapsed:Math.floor(pe),heater:heat,alarm:false,
+        thermocouples:[-0.4,-1.2,0.3,0.6,0.9,-0.2].map(o=>+(temp+o).toFixed(1)),jacket_pressure:+(Math.max(0,(state?temp+8:30)-100)*0.06).toFixed(2),air_seal_pressure:3,substep:sub,repetition:pulse});
+    }
+    this.rec.log=log;
+  },
+  recordNow(){
+    if(!this.rec.active || !this.last) return;
+    if(++this.recN % this.rec.interval) return;
+    this.rec.log.push({timestamp:new Date().toISOString(),...this.last});
+    if(this.rec.log.length>20000) this.rec.log.shift();
+  },
+  later(msg){ setTimeout(()=>onMsg(msg),150); },
+  handleCfg(m,kind){
+    const respond=(ok,msg,data)=>this.later({type:kind+'_response',requestId:m.requestId,success:ok,message:msg,...(data?{data}:{})});
+    const get=()=>kind==='recipe' ? Object.fromEntries(Object.entries(this.CFGMAP).map(([k,i])=>[k,this.recipe[i]])) : {...this.pidp};
+    if(m.type.endsWith('_get')) return respond(true,'',get());
+    if(!RESETTABLE.includes(this.code)) return respond(false,(kind==='recipe'?'Recipe':'PID parameters')+' not saved: cycle is running (state '+this.NAMES[this.code]+')');
+    const lim=this.CFGLIM[kind];
+    for(const [k,[lo,hi]] of Object.entries(lim)){
+      const v=Number(m.data && m.data[k]);
+      if(!Number.isFinite(v)) return respond(false,'Invalid value for '+k+': not a number');
+      if(v<lo||v>hi) return respond(false,'Invalid value for '+k+': must be between '+lo+' and '+hi);
+    }
+    for(const k of Object.keys(lim)){ const v=Number(m.data[k]); if(kind==='recipe') this.recipe[this.CFGMAP[k]]=v; else this.pidp[k]=v; }
+    respond(true,kind==='recipe'?'Recipe saved':'PID parameters saved',get());
+  },
+  diag(){
+    onMsg({type:'diagnostics',timestamp:new Date().toISOString(),data:{version:'demo',node:'browser',uptime_s:(Date.now()-this.t0)/1000,clients:1,target:CFG.target,
+      modbus:{connected:true,host:'demo',port:0,unit:1,regs:23,poll_ms:1000,last_ok_ago_s:0.5,read_ms:0,errors:0,last_error:null},
+      influx:{enabled:true,status:this.rec.active?'ok':'paused',bucket:'process_data',writes_ok:this.rec.log.length,writes_failed:0,last_write_ago_s:null,last_error:null,
+        interval_s:this.rec.interval,recording:this.rec.active,intervals:[1,5,10,30,60]}}});
+  },
+  handle(m){
+    if(/^(recipe|pid)_(get|save)$/.test(m.type)) return this.handleCfg(m, m.type.split('_')[0]);
+    if(m.type==='influx_check') return this.later({type:'influx_check_response',requestId:m.requestId,success:false,message:'Historian is not enabled'});
+    if(m.type==='command'){
+      const ack=(ok,text)=>this.later({type:'command_ack',requestId:m.requestId,success:ok,message:text});
+      const c=this.code, nm=this.NAMES[c];
+      if(m.target!==CFG.target) return ack(false,"Target mismatch: this backend controls '"+CFG.target+"'");
+      if(m.action==='START'){ if(!STARTABLE.includes(c)) return ack(false,'START rejected in state '+nm);
+        this.steps=this.build(); this.i=0; this.sub=0; this.stEl=0; this.cyc=0; this.code=1; ack(true,'Simulation start accepted'); }
+      else if(m.action==='STOP'){ if(!RUNNING.includes(c)) return ack(false,'STOP rejected in state '+nm);
+        this.code=7; ack(true,'Simulation stop accepted'); }
+      else if(m.action==='RESET'){ if(!RESETTABLE.includes(c)) return ack(false,'RESET rejected in state '+nm+'; stop the cycle first');
+        this.code=0; this.i=-1; this.steps=[]; this.cyc=0; this.stEl=0; ack(true,'Simulation reset accepted'); }
+      else if(m.action==='ACK'){ this.alarm=false; ack(true,'Alarm acknowledge accepted'); }
+      else return ack(false,'Unknown action: '+m.action);
+      this.emit();
+    }else if(m.type==='recording_set'){
+      const ok=(success,message)=>this.later({type:'recording_response',requestId:m.requestId,success,message,data:{active:this.rec.active,interval_s:this.rec.interval}});
+      if(m.active===undefined && m.interval_s===undefined) return ok(false,'Missing field: active or interval_s');
+      if(m.active!==undefined && typeof m.active!=='boolean') return ok(false,'Invalid value for active: not a boolean');
+      if(m.interval_s!==undefined && ![1,5,10,30,60].includes(Number(m.interval_s))) return ok(false,'Invalid value for interval_s: must be one of 1, 5, 10, 30, 60');
+      const was=this.rec.active; if(m.active!==undefined) this.rec.active=m.active; if(m.interval_s!==undefined) this.rec.interval=Number(m.interval_s);
+      ok(true, was!==this.rec.active ? (this.rec.active?'Recording started':'Recording stopped') : 'Recording interval set to '+this.rec.interval+' s'); this.diag();
+    }else if(m.type==='history_request'){
+      let to=Date.now(), from;
+      if(m.from!==undefined||m.to!==undefined){ from=Date.parse(m.from); to=Date.parse(m.to); } else from=to-Number(m.hours)*3600e3;
+      if(!(from<to)) return this.later({type:'history_response',requestId:m.requestId,success:false,message:'Invalid time range: start must be before end',records:[]});
+      const rows=this.rec.log.filter(r=>{const t=Date.parse(r.timestamp); return t>=from&&t<to;});
+      const limit=m.limit||5000, mp=Math.min(m.max_points||limit,limit); let step=1, win=null;
+      if(rows.length>mp){ step=Math.ceil(rows.length/mp); const dt=rows.length>1?(Date.parse(rows[1].timestamp)-Date.parse(rows[0].timestamp))/1000:5; win=Math.round(step*dt); }
+      const recs=rows.filter((_,i)=>i%step===0);
+      this.later({type:'history_response',requestId:m.requestId,success:true,from:new Date(from).toISOString(),to:new Date(to).toISOString(),hours:Math.round((to-from)/36e3)/100,window_s:win,count:recs.length,truncated:false,records:recs});
+    }
+  },
+  tick(){
+    const dt=10, r=this.recipe; let ph='idle';
+    if(this.code>=1 && this.code<=5){
+      const cur=this.steps[this.i]; ph=cur.ph; this.sub+=dt; this.stEl+=dt; this.cyc+=dt;
+      const done = cur.d==null ? this.temp>=r.sp-0.5 : this.sub>=cur.d;
+      if(done){
+        this.i++; this.sub=0;
+        if(this.i>=this.steps.length){ this.code=6; this.i=-1; ph='idle'; }
+        else{ const nx=this.steps[this.i]; ph=nx.ph; if(nx.code!==this.code){ this.code=nx.code; this.stEl=0; } }
+      }
+    }
+    const sat=1.013+Math.max(0,r.sp-100)*0.052;
+    const T={idle:30,vac:60,steam:105,heat:r.sp+4,hold:r.sp,exh:70,dry:60,air:40}[ph];
+    const P={idle:1.013,vac:0.2,steam:1.6,heat:sat,hold:sat,exh:1.0,dry:0.2,air:1.0}[ph];
+    this.temp+=(T-this.temp)*0.2; this.pres+=(P-this.pres)*0.35; this.jacket+=((ph==='idle'?30:r.sp+8)-this.jacket)*0.1;
+    this.pid = ph==='heat' ? Math.min(100,5*(r.sp-this.temp)) : ph==='hold' ? 22 : 0;
+    this.phase=ph; this.emit(); this.recordNow(); if(++this.dn % 2 === 0) this.diag();
+  },
+  emit(){
+    const r=this.recipe, run=this.code>=1&&this.code<=5;
+    const on=new Set(run ? (this.VMAP[this.phase]||[]) : []);
+    const valves={}; CFG.valves.forEach(v=>valves[v]=on.has(v));
+    const sub=run?(this.PHC[this.phase]||0):0, pulse=(run&&(this.phase==='vac'||this.phase==='steam')&&this.i>=0)?Math.floor(this.i/2)+1:0;
+    const data={
+      temperature:+this.temp.toFixed(1), setpoint:r.sp, pressure:+this.pres.toFixed(2), jacket_temperature:+this.jacket.toFixed(1),
+      pid_output:+this.pid.toFixed(1), cycle_state:this.code, state_name:this.NAMES[this.code],
+      cycle_elapsed:Math.floor(this.cyc), phase_elapsed:Math.floor(this.stEl),
+      heater:run&&(this.phase==='heat'||this.phase==='hold'), alarm:this.alarm, valves,
+      thermocouples:[-0.4,-1.2,0.3,0.6,0.9,-0.2].map(o=>+(this.temp+o).toFixed(1)),
+      jacket_pressure:+(Math.max(0,this.jacket-100)*0.06).toFixed(2), air_seal_pressure:3.0, door_open:false,
+      substep:sub, substep_name:'', repetition:pulse, repetition_max:this.recipe.pulses||4 };
+    const {valves:_v, ...rest}=data; this.last=rest;
+    onMsg({type:'telemetry',timestamp:new Date().toISOString().replace(/\.\d{3}Z$/,'Z'),quality:'GOOD',data});
+  }
+};
+
+/* ---------- [11] NAVIGASI & EVENT ---------- */
+const PAGES = ['overview','cycle','valves','trends','history','alarms','recipe','pid','diag'];
+function route(){
+  const p = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  $$('section.page').forEach(s=>s.classList.toggle('show', s.id==='p-'+p));
+  $$('#nav a').forEach(a=>{ a.getAttribute('href')==='#'+p ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'); });
+  $('#pageTitle').textContent = t('title.'+p); $('#nav').classList.remove('open');
+  document.title = 'MALIDAS · ' + t('title.'+p);
+  if(p==='trends') gfLoad(false);
+  if(p==='trends'){ TV.sig=''; if(S.tv.mode==='range' && !S.tv.pending && !S.tv.pts.length) requestTrend(); }
+  const live = DEMO || (ws && ws.readyState===1);
+  if(live && p==='recipe' && !CF.recipe.dirty) cfgRequest('recipe');
+  if(live && p==='pid' && !CF.pid.dirty) cfgRequest('pid');
+  if(p==='history' && !S.hist.rows.length && !S.hist.pending && (DEMO || (ws && ws.readyState===1))) requestHistory();
+}
+addEventListener('hashchange', route);
+$('#burger').onclick = () => $('#nav').classList.toggle('open');
+$('#chipMode').onclick = () => { const q = new URLSearchParams(location.search); DEMO ? q.delete('demo') : q.set('demo',''); const s = q.toString().replace(/demo=(&|$)/,'demo$1'); location.search = s; };
+$$('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+$$('[data-cmd]').forEach(b => b.onclick = () => sendCommand(b.dataset.cmd));
+$$('#gfRanges button').forEach(b => b.onclick = () => { GF.hours = +b.dataset.gf; gfLoad(true); });
+$('#trClear').onclick = () => { S.trend.length = 0; TV.sig = ''; sched(); };
+$$('#trRanges button').forEach(b => b.onclick = () => setTrendRange(b.dataset.trange));
+$('#trApply').onclick = applyTrendCustom; $('#trPrint').onclick = () => printReport('trend');
+$$('#hRanges button').forEach(b => b.onclick = () => setHistRange(+b.dataset.hrange));
+$('#hApply').onclick = applyHistCustom; $('#hPrint').onclick = () => printReport('history');
+$('#hView').onchange = e => { S.hist.pageSize = +e.target.value; S.hist.page = 1; hSig = ''; sched(); };
+$('#pgFirst').onclick = () => { S.hist.page = 1; sched(); }; $('#pgPrev').onclick = () => { S.hist.page = Math.max(1, S.hist.page - 1); sched(); };
+$('#pgNext').onclick = () => { S.hist.page++; sched(); }; $('#pgLast').onclick = () => { S.hist.page = 1e9; sched(); };
+$('#recToggle').onclick = () => { const R = recState(); if(R) setRecording({ active: !R.active }); };
+$('#recInt').onchange = e => setRecording({ interval_s: +e.target.value });
+$('#chipRec').onclick = () => { location.hash = '#history'; };
+$('#trendWrap').addEventListener('mousemove', trendHover);
+$('#trendWrap').addEventListener('mouseleave', () => { $('#trendTip').style.display = $('#trendCur').style.display = 'none'; });
+$('#recSave').onclick = () => cfgSave('recipe'); $('#pdSave').onclick = () => cfgSave('pid');
+$('#recReload').onclick = () => { CF.recipe.dirty = false; cfgRequest('recipe'); }; $('#pdReload').onclick = () => { CF.pid.dirty = false; cfgRequest('pid'); };
+$('#ixCheck').onclick = checkInflux;
+$$('[data-preset]').forEach(b => b.onclick = () => {
+  const v = b.dataset.preset === 'factory' ? {setpoint:127,holding_min:30,vacuum_s:40,steam_s:40,drying_min:60,air_break_s:40} : {setpoint:105};
+  cfgFill('recipe', v); CF.recipe.dirty = true; sched();
+});
+$('#hCsv').onclick = exportCsv;
+
+/* ---------- [12] MULAI ---------- */
+buildMimic(); buildValveTable(); buildCfgForms(); applyLang(); connect();
+setInterval(()=>{
+  const now = Date.now();
+  if(S.pending && now - S.pending.t > CFG.cmdTimeoutMs){ toast(t('toast.cmdTimeout', t('cmdname.'+S.pending.action)),'bad'); S.pending = null; }
+  if(S.hist.pending && now - S.hist.pending.t > CFG.histTimeoutMs){ S.hist.pending = null; S.hist.status = 'timeout'; }
+  if(S.tv.pending && now - S.tv.pending.t > CFG.histTimeoutMs){ S.tv.pending = null; S.tv.status = 'timeout'; }
+  if(recPending && now - recPending.t > 8000){ recPending = null; toast(t('cfg.timeout'),'bad'); }
+  if(location.hash === '#trends' && S.tv.mode === 'range' && !S.tv.abs && !S.tv.pending && S.tv.at && now - S.tv.at > 30000) requestTrend();   // penyegaran otomatis
+  for(const k of Object.keys(CF)) if(CF[k].pending && now - CF[k].pending.t > 8000){ CF[k].pending = null; toast(t('cfg.timeout'),'bad'); }
+  if(ixPending && now - ixPending.t > 15000){ ixPending = null; S.ixMsg = null; toast(t('cfg.timeout'),'bad'); }
+  render();
+}, 1000);
+</script>
+</body>
+</html>

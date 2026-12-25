@@ -1,0 +1,34 @@
+MALIDAS SCADA - PAKET INSTALLER
+================================
+
+CARA PAKAI (komputer baru, Windows 10/11 64-bit)
+  1. Salin seluruh folder ini ke komputer baru (mis. lewat flashdisk).
+  2. Klik dua kali  INSTALL.bat  lalu jawab Yes pada jendela Administrator.
+  3. Tunggu sampai muncul "INSTALASI SELESAI". Jawab pertanyaan (auto-start, akses jaringan) sesuai kebutuhan.
+  4. Jalankan lewat shortcut "MALIDAS SCADA" di Desktop. Pada start pertama Grafana butuh 1-3 menit.
+  5. Buka halaman Historical Data di aplikasi dan aktifkan perekaman (chip REC).
+  6. Klik  C:\MALIDAS\CHECK.bat  untuk memeriksa semuanya.
+
+ISI PAKET
+  INSTALL.bat              peluncur installer (meminta hak Administrator sendiri)
+  install-malidas.ps1      installer otomatis
+  CHECK.bat                (disalin ke C:\MALIDAS) pemeriksaan sistem
+  check-malidas.ps1
+  prepare-package.ps1      untuk komputer LAMA: mengisi app\ dan installers\ dengan versi yang sedang dipakai
+  app\                     file aplikasi (malidas-server.js, malidas-manager.js, index.html, ...)
+  templates\               dashboard Grafana "MALIDAS Trend"
+  installers\              (opsional) file installer untuk instalasi tanpa internet; lihat BACA-SAYA.txt di dalamnya
+
+PENTING
+  - Pastikan app\ berisi malidas_simulator.py (jika memakai simulator) dan package.json milik proyek Anda.
+    Cara termudah: jalankan prepare-package.ps1 di komputer lama.
+  - Hasil pemasangan ada di C:\MALIDAS. Sandi dan token dibuat acak dan disimpan di C:\MALIDAS\CREDENTIALS.txt.
+  - Panduan lengkap (langkah manual, pemecahan masalah, keamanan): lihat file PDF Panduan Instalasi.
+
+PARAMETER INSTALLER (opsional; jalankan dari PowerShell Administrator)
+  powershell -ExecutionPolicy Bypass -File .\install-malidas.ps1 -NoPython -AutoStart -Yes
+    -Root C:\MALIDAS   folder tujuan
+    -NoPython          tanpa Python (memakai PLC asli, tanpa simulator)
+    -Lan               izinkan akses dari komputer lain di jaringan (lihat bab Keamanan di panduan)
+    -AutoStart         auto-start saat login tanpa bertanya
+    -Yes               jawab semua pertanyaan dengan nilai bawaan

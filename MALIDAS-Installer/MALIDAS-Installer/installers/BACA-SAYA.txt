@@ -1,0 +1,19 @@
+FOLDER installers\  (opsional, untuk instalasi TANPA internet atau agar versinya sama persis)
+
+Letakkan file berikut di sini. Installer memakai file di folder ini lebih dulu; jika tidak ada,
+installer mencoba mengunduh dari internet.
+
+  Node.js        node-v22.x.x-x64.msi                       (nodejs.org, versi LTS, Windows .msi 64-bit)
+  Python         python-3.12.x-amd64.exe                    (python.org/downloads/windows)
+                 (tidak perlu jika memakai PLC asli dan installer dijalankan dengan -NoPython)
+  InfluxDB 2.x   influxdb2-2.7.x-windows.zip                (influxdata.com/downloads, InfluxDB OSS v2, Windows)
+                 atau hasil prepare-package.ps1: influxdb2-local-windows.zip
+  Grafana        grafana...windows_amd64.tar.gz atau .zip   (grafana.com/grafana/download?platform=windows,
+                 pilih "Standalone Windows Binaries", bukan installer .msi)
+                 atau hasil prepare-package.ps1: grafana-local-windows.zip
+
+Nama file boleh berbeda selama pola awal/akhirnya sama:
+  node*.msi   python-*.exe   influxdb2-*.zip   grafana*.zip atau grafana*.tar.gz
+
+Cara tercepat agar versinya identik dengan komputer yang sudah berjalan baik: jalankan
+prepare-package.ps1 di komputer itu (lihat panduan PDF, bab 3).
